@@ -95,6 +95,12 @@ SHA-256 of the saved verdict files, which stay private:
 - Run 1 `b625152d15d04cb96e261f9b01054951c17d9858ae72e56b83692209aab7c71a`
 - Run 2 `b575cc9d6ef590090ed557e1cb9982f581485476abbc41305ee6246b4f80efb0`
 
+### Grade it yourself
+
+[blind-review-run-1.json](blind-review-run-1.json) holds the 50 questions, the reference answers and both run 1 answers as A and B in random order. It does not say which side is which. Set `A_correct` and `B_correct` to `true` or `false` in your own copy, using the rules in [PROTOCOL.md](../../PROTOCOL.md), and please don't post your grades until both reviewers have finished.
+
+SHA-256 of the ungraded file: `344630defb3413a472e169e3512be282a7467e69fbf2b174adee7f5476dd3bcf`
+
 ## Deviations and earlier runs
 
 - **Antigravity CLI run, incomplete.** We planned to use the default reader, `gemini-helium-low` via `agy`. It stopped at 34 of 50 questions per side when the account quota ran out. We have not graded it. We plan to finish it after the quota resets and to report it here whatever it shows. We then switched to the repository's OpenRouter backend for complete runs on both sides. Answers from the two backends are not mixed.
@@ -106,4 +112,4 @@ SHA-256 of the saved verdict files, which stay private:
 - 50 public questions that we also use for development. This is a pilot and does not show that embeddings never help.
 - One embedding model, one reader and one AtMem version.
 - Timings come from one laptop under varying load.
-- Two people should grade the blind packets independently before the answer scores are quoted as final. Reviewers can ask for the blinded packet. Answers and pairing keys are not published.
+- Two people should grade the blind packets independently before the answer scores are quoted as final. The run 1 packet is [blind-review-run-1.json](blind-review-run-1.json). The pairing key stays private until the human grades are in.
