@@ -1,32 +1,43 @@
 # AI memory leaderboard
 
-**[Add your memory system](JOIN.md)** · Updated 26 December 2026
+**[Submit your system](JOIN.md)** · [Rules](../../PROTOCOL.md) · [Exact settings](../../systems/README.md) · [Data](https://huggingface.co/datasets/atmem/recall-relay-leaderboard) · [Challenge a mark](https://github.com/aetna000/recall-relay/issues/new?template=2-challenge.yml)
 
-**Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36 correct out of 50.** AtMem and LEDGE used no AI to save the conversations.
+Standard v1 · 50 questions · updated 26 December 2026
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="scores-dark.svg">
-  <img src="scores-light.svg" alt="One graph of correct answers, time to save and AI cost for Mem0, AtMem, Supermemory, Hindsight and LEDGE. The same numbers are in the table below.">
+  <img src="scores-light.svg" alt="One graph of correct answers, time to save and AI cost for each system. The same numbers are in the table below.">
 </picture>
 
 **How to read it:** higher means more correct answers, further left means faster saving, and a smaller bubble means a lower AI cost.
 
+<!-- leaderboard:start -->
+| Rank | System | Correct | Time to save | Time to search | AI cost | How it remembers |
+|:---:|---|---:|---:|---:|---:|---|
+| 1 | **Mem0** 2.2.1 | **44/50** (88%) | 8.4 min | 1.3 s | $3.00 | AI writes memories |
+| 2 | **AtMem** 2.9.3 | **42/50** (84%) | 0.75 s | 0.09 s | $0.33 | Original messages |
+| 2 | **Supermemory** local 0.0.9 | **42/50** (84%) | 2.8 min | 0.68 s | about $6.20 | AI writes memories |
+| 4 | **Hindsight** 1.4.1 | **38/50** (76%) | 17 min | 3.6 s | about $12.50 | AI writes memories |
+| 5 | **LEDGE** 3.5 BGE | **36/50** (72%) | 0.35 s\* | 12.6 s\* | $0.30 | Original messages |
+<!-- leaderboard:end -->
+
+Time to save is for one history of about 48 conversations. AI cost covers all 50 questions.
+
+\*LEDGE ran on [TACTICO's Linux computer](../tactico-ledge35/README.md), where AtMem took 2.9 s to save and 0.13 s to search. LEDGE turns text into embeddings when searching, so its saving is short and its search is longer.
+
+## Cost and search in detail
+
 | 50 questions | Mem0 | AtMem | Supermemory | Hindsight | LEDGE |
 |---|---:|---:|---:|---:|---:|
-| **Correct answers** | **44 (88%)** | **42 (84%)** | **42 (84%)** | **38 (76%)** | **36 (72%)** |
 | AI cost to save 2,391 conversations | $2.58 | $0 | about $5.80 | about $12.10 | $0 |
-| AI cost to answer (Gemini Helium) | $0.42 | $0.33 | $0.40 | $0.42 | $0.30 |
-| **Time to save one history** (about 48 conversations) | 8.4 min | 0.75 s | 2.8 min | 17 min | 0.35 s* |
-| Time for one search | 1.3 s | 0.09 s | 0.7 s | 3.6 s | 12.6 s* |
+| AI cost to answer | $0.42 | $0.33 | $0.40 | $0.42 | $0.30 |
 | First result right | 46 | 43 | 45 | 46 | 43 |
 | A right one in the top five | 49 | 49 | 46 | 48 | 46 |
 | All right ones in the top five | 46 | 44 | 44 | 42 | 40 |
 
-*LEDGE ran on [TACTICO's Linux computer](../tactico-ledge35/README.md), where AtMem took 2.9 s to save and 0.13 s to search. LEDGE turns text into embeddings when searching, so its saving is short and its search is longer.
-
 The last three rows count questions where the search returned the right conversations. Hindsight's AI-written summaries do not name their conversation, so its search rows may be slightly low.
 
-AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermemory p = 1, Hindsight p = 0.34, LEDGE p = 0.11.
+**Is the gap real?** AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermemory p = 1, Hindsight p = 0.34, LEDGE p = 0.11.
 
 ## By type of question
 
@@ -44,7 +55,9 @@ AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermem
 | Assistant facts | 7 | 6 | 7 | 6 | 4 | 7 |
 | Preferences | 6 | 4 | 4 | 4 | 4 | 1 |
 
-## What was run
+## How these five were run
+
+Versions, models and every changed setting are in [Exact settings](../../systems/README.md).
 
 | System | Version | What it returns |
 |---|---|---|
@@ -54,7 +67,6 @@ AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermem
 | Hindsight | hindsight-all 1.4.1 | facts and summaries written by GPT-6 Luna, and original text |
 | LEDGE | 3.5 with BGE embeddings, [TACTICO's own run](../tactico-ledge35/README.md) | original messages |
 
-- **Same for everyone:** the 50 pilot questions from LongMemEval-S, `google/gemini-helium` as the reader (temperature 0, low reasoning), one prompt, and at most 16,000 bytes of search results per question.
 - **Marking:** blind, by an AI model, Claude, which also ran the test for the AtMem team, following [PROTOCOL.md](../../PROTOCOL.md). The marks were saved before the key was used. LEDGE was marked in a first round with AtMem, Supermemory and the first Mem0 run. The second round had AtMem, Supermemory, Hindsight and the final Mem0 run. All 100 repeated answers got the same mark.
 - **Costs:** what OpenRouter charged. Mem0's was recorded directly. Hindsight's is scaled up from 27 measured questions, and Supermemory's is what remained of the shared bill. Computer time is not included.
 - **Times:** medians over the 50 questions, until everything was saved and ready to search. Mem0, AtMem, Supermemory and Hindsight ran on the same Mac (Apple M2). AtMem ran alone, one question at a time. The other three ran several questions at once and partly side by side, and wait for an online model, so they could be faster on their own.
@@ -86,4 +98,4 @@ Marked files, SHA-256:
 - First round `ca45dc6bc4a8c33d362547c5e4468cdb13f10fb32f989998a6bbb7f935c47039`
 - Second round `5c8e935487470f91df88d8eaa73022b3cf991381c02ba9289bc0b8b6d641e9cc`
 
-Draw the charts again with `python results/leaderboard/chart.py` (needs matplotlib). The numbers are in [scores.json](scores.json).
+The numbers behind the charts and tables are in [scores.json](scores.json). New entries go in [entries/](entries), with their answers and marks.

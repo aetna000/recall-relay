@@ -17,7 +17,9 @@ class Leaderboard(unittest.TestCase):
         folder = self.root / slug
         folder.mkdir()
         lb.write(folder / "entry.json", {
-            "name": slug.title(), "version": "1", "memory": "ai", "save_usd": 1,
+            "name": slug.title(), "version": "1", "memory": "ai",
+            "llm": "openai/gpt-6-luna", "embeddings": "none", "hardware": "laptop",
+            "reader": lb.helium.PROFILE, "save_usd": 1,
             "read_usd": 0.4, "save_seconds": 2, "search_seconds": 0.1, "contact": "@x", "how_to_run": "see link", **changes})
         lb.write(folder / "answers.json", [{"id": q["id"], "answer": text} for q in lb.questions()])
         return folder
@@ -28,7 +30,8 @@ class Leaderboard(unittest.TestCase):
 
     def test_check_rejects_bad_entries(self):
         lb.check(self.entry("good"))
-        for n, bad in enumerate(({"name": "<b>x</b>"}, {"memory": "magic"}, {"save_usd": None}, {"save_seconds": None}, {"save_seconds": 0},
+        for n, bad in enumerate(({"name": "<b>x</b>"}, {"memory": "magic"}, {"save_usd": None}, {"save_seconds": None}, {"save_seconds": 0}, {"llm": "other/model"}, {"llm": "none"},
+                                 {"reader": {}}, {"hardware": ""},
                                  {"save_usd": float("nan")}, {"how_to_run": ""})):
             with self.assertRaises(ValueError):
                 lb.check(self.entry(f"bad{n}", **bad))
@@ -51,7 +54,9 @@ class Leaderboard(unittest.TestCase):
         board = self.root / "board"
         board.mkdir()
         lb.write(board / "scores.json", {"systems": []})
-        with patch.object(lb, "rows", self.rows), patch.object(lb, "BOARD", board):
+        (board / "page.md").write_text("top\n" + "\n".join(lb.MARKS) + "\nend\n")
+        with patch.object(lb, "rows", self.rows), patch.object(lb, "BOARD", board), \
+                patch.object(lb, "PAGES", (board / "page.md",)):
             lb.packet([a, b], self.root / "m")
             path = self.root / "m/to-mark.json"
             items = json.loads(path.read_text())
@@ -66,6 +71,9 @@ class Leaderboard(unittest.TestCase):
         systems = json.loads((board / "scores.json").read_text())["systems"]
         self.assertEqual([(s["name"], s["correct"]) for s in systems], [("Alpha", 50), ("Beta", 0)])
         self.assertEqual(systems[0]["by_type"], [6, 7, 8, 9, 10, 10])
+        page = (board / "page.md").read_text()
+        self.assertIn("| 1 | **Alpha** 1 | **50/50** (100%)", page)
+        self.assertTrue(page.startswith("top\n") and page.endswith("\nend\n"))
 
 
 if __name__ == "__main__":

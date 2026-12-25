@@ -25,7 +25,9 @@
     10
    ],
    "save_seconds": 504,
-   "search_seconds": 1.27
+   "search_seconds": 1.27,
+   "llm": "openai/gpt-6-luna",
+   "embeddings": "openai/text-embedding-3-small"
   },
   {
    "name": "AtMem",
@@ -43,7 +45,9 @@
     7
    ],
    "save_seconds": 0.75,
-   "search_seconds": 0.09
+   "search_seconds": 0.09,
+   "llm": "none",
+   "embeddings": "none"
   },
   {
    "name": "Supermemory",
@@ -62,7 +66,9 @@
     8
    ],
    "save_seconds": 167,
-   "search_seconds": 0.68
+   "search_seconds": 0.68,
+   "llm": "openai/gpt-6-luna",
+   "embeddings": "baai/bge-base-en-v1.5"
   },
   {
    "name": "Hindsight",
@@ -81,7 +87,9 @@
     9
    ],
    "save_seconds": 1010,
-   "search_seconds": 3.57
+   "search_seconds": 3.57,
+   "llm": "openai/gpt-6-luna",
+   "embeddings": "BAAI/bge-small-en-v1.5"
   },
   {
    "name": "LEDGE",
@@ -100,7 +108,9 @@
    ],
    "save_seconds": 0.35,
    "search_seconds": 12.6,
-   "other_computer": true
+   "other_computer": true,
+   "llm": "none",
+   "embeddings": "BAAI/bge-small-en-v1.5"
   }
  ]
 }

@@ -1,0 +1,11 @@
+name: Report a bug
+description: Something in the tools or pages does not work.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened?, description: Include the command and the error. Remove any API keys.}
+    validations: {required: true}
+  - type: input
+    id: where
+    attributes: {label: Operating system and Python version}

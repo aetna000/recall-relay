@@ -5,6 +5,7 @@ import hashlib
 import json
 import random
 import re
+import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,6 +15,10 @@ import relay
 
 BOARD = Path(__file__).parent / "results/leaderboard"
 PILOT = Path(__file__).parent / "pilot/questions.json"
+PAGES = (Path(__file__).parent / "README.md", BOARD / "README.md")
+MARKS = ("<!-- leaderboard:start -->", "<!-- leaderboard:end -->")
+# The one model allowed for writing or searching memories, so systems are compared and not models.
+LLMS = ("openai/gpt-6-luna", "none")
 TYPES = [
     ("single-session-preference", "Preferences"),
     ("single-session-assistant", "Assistant facts"),
@@ -23,7 +28,8 @@ TYPES = [
     ("temporal-reasoning", "Temporal reasoning"),
 ]
 NUMBERS = ("save_usd", "read_usd", "save_seconds", "search_seconds")
-FIELDS = {"name", "version", "memory", "contact", "how_to_run", *NUMBERS}
+TEXTS = ("version", "embeddings", "hardware", "contact", "how_to_run")
+FIELDS = {"name", "memory", "llm", "reader", *TEXTS, *NUMBERS}
 LETTERS = "ABCDEFGH"
 
 
@@ -76,6 +82,11 @@ def check_search(search):
             raise ValueError(f"{s['id']}: every item needs text")
 
 
+def median(search, field):
+    values = [s.get(field) for s in search]
+    return round(statistics.median(values), 2) if all(type(v) in (int, float) for v in values) else None
+
+
 def ask(prompt, key):
     for attempt in range(6):
         try:
@@ -110,9 +121,11 @@ def answer(search_path, folder, workers=4):
     write(folder / "answers.json", [{"id": d["id"], "answer": d["answer"]} for d in done])
     if not (folder / "entry.json").exists():
         write(folder / "entry.json", {
-            "name": "", "version": "", "memory": "ai or original", "save_usd": None,
-            "read_usd": round(sum(d["usd"] for d in done), 2), "save_seconds": None,
-            "search_seconds": None, "contact": "@github-name",
+            "name": "", "version": "", "memory": "ai or original",
+            "llm": "openai/gpt-6-luna or none", "embeddings": "model, or none",
+            "hardware": "", "reader": helium.PROFILE, "save_usd": None,
+            "read_usd": round(sum(d["usd"] for d in done), 2), "save_seconds": median(search, "save_seconds"),
+            "search_seconds": median(search, "search_seconds"), "contact": "@github-name",
             "how_to_run": "",
         })
     for part in parts.iterdir():
@@ -139,8 +152,15 @@ def check(folder):
             raise ValueError(f"{folder.name}: {field} must be a number, 0 or more")
     if not entry["save_seconds"]:
         raise ValueError(f"{folder.name}: save_seconds must be more than 0")
-    if not entry["version"] or not entry["how_to_run"]:
-        raise ValueError(f"{folder.name}: fill in version and how_to_run")
+    if entry["llm"] not in LLMS:
+        raise ValueError(f"{folder.name}: llm must be one of {', '.join(LLMS)}")
+    if entry["memory"] == "ai" and entry["llm"] == "none":
+        raise ValueError(f"{folder.name}: name the llm that writes the memories")
+    if entry["reader"] != helium.PROFILE:
+        raise ValueError(f"{folder.name}: answers must come from the shared reader")
+    empty = [f for f in TEXTS if not isinstance(entry[f], str) or not entry[f].strip()]
+    if empty:
+        raise ValueError(f"{folder.name}: fill in {', '.join(empty)}")
     answers = json.loads((folder / "answers.json").read_text())
     if [a["id"] for a in answers] != [q["id"] for q in questions()]:
         raise ValueError(f"{folder.name}: answers.json needs all 50 questions in order")
@@ -187,13 +207,48 @@ def score(marking, folder, marked_by):
     write(folder / "marks.json", {"marked_by": marked_by, "sha256": hashlib.sha256(raw).hexdigest(),
                                   "correct": {q["id"]: marks[q["id"]] for q in questions()}})
     board = json.loads((BOARD / "scores.json").read_text())
-    system = {k: entry[k] for k in ("name", "version", "memory", *NUMBERS)}
+    system = {k: entry[k] for k in ("name", "version", "memory", "llm", "embeddings", *NUMBERS)}
     system["correct"] = sum(marks.values())
     system["by_type"] = [sum(marks[q] for q in marks if kinds[q] == t) for t, _ in TYPES]
     board["systems"] = [s for s in board["systems"] if s["name"] != entry["name"]] + [system]
     board["systems"].sort(key=lambda s: -s["correct"])
     write(BOARD / "scores.json", board)
+    render()
     print(f"{entry['name']}: {system['correct']} of 50. Now run python results/leaderboard/chart.py")
+
+
+def clock(v):
+    if v < 10:
+        return f"{v:.2g} s"
+    if v < 60:
+        return f"{v:.1f} s"
+    return f"{v / 60:.1f} min" if v < 600 else f"{v / 60:.0f} min"
+
+
+def table():
+    systems = json.loads((BOARD / "scores.json").read_text())["systems"]
+    lines = ["| Rank | System | Correct | Time to save | Time to search | AI cost | How it remembers |",
+             "|:---:|---|---:|---:|---:|---:|---|"]
+    for s in systems:
+        rank = 1 + sum(o["correct"] > s["correct"] for o in systems)
+        star = "\\*" if s.get("other_computer") else ""
+        usd = s["save_usd"] + s["read_usd"]
+        cost = f"about ${usd:.1f}0" if s.get("estimated") else f"${usd:.2f}"
+        kind = "AI writes memories" if s["memory"] == "ai" else "Original messages"
+        lines.append(f"| {rank} | **{s['name']}** {s['version']} | **{s['correct']}/50** ({2 * s['correct']}%) | "
+                     f"{clock(s['save_seconds'])}{star} | {clock(s['search_seconds'])}{star} | {cost} | {kind} |")
+    return "\n".join(lines)
+
+
+def with_table(page):
+    text = page.read_text()
+    start, end = (text.index(m) for m in MARKS)
+    return text[: start + len(MARKS[0])] + "\n" + table() + "\n" + text[end:]
+
+
+def render():
+    for page in PAGES:
+        page.write_text(with_table(page))
 
 
 def main():
@@ -206,6 +261,7 @@ def main():
     a.add_argument("folder", type=Path)
     a = sub.add_parser("check", help="check entries, all of them by default")
     a.add_argument("folders", type=Path, nargs="*")
+    sub.add_parser("render", help="maintainers: rewrite the tables from scores.json")
     a = sub.add_parser("packet", help="maintainers: make a nameless marking file")
     a.add_argument("out", type=Path)
     a.add_argument("folders", type=Path, nargs="+")
@@ -223,7 +279,11 @@ def main():
         for folder in folders:
             check(folder)
             print("ok", folder.name)
-        print(f"{len(folders)} entries checked")
+        if any(page.read_text() != with_table(page) for page in PAGES):
+            raise ValueError("The tables do not match scores.json. Run: python leaderboard.py render")
+        print(f"{len(folders)} entries checked, tables match scores.json")
+    elif args.action == "render":
+        render()
     elif args.action == "packet":
         packet(args.folders, args.out)
     else:

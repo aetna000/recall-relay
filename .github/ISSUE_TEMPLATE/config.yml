@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to submit a system
+    url: https://github.com/aetna000/recall-relay/blob/main/results/leaderboard/JOIN.md
+    about: The full guide. You can open a pull request straight away, without an issue.
+  - name: Report a security problem or a leaked key
+    url: https://github.com/aetna000/recall-relay/security/advisories/new
+    about: Please report these privately.

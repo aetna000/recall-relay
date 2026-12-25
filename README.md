@@ -1,82 +1,136 @@
+<div align="center">
+
 # Recall Relay
 
-**50 questions. Two memory systems. Each team runs both.**
+**The open leaderboard for AI memory systems**
 
-[**Leaderboard**](results/leaderboard/README.md) · [**Add your system**](results/leaderboard/JOIN.md) · [Browse the questions](pilot/QUESTIONS.md) · [Connect an engine](PARTNER.md) · [Scoring rules](PROTOCOL.md) · [Example results](results/README.md) · [Open work](https://github.com/aetna000/recall-relay/issues)
+Same conversations. Same 50 questions. Same reader. Answers marked blind.
+
+[![Checks](https://github.com/aetna000/recall-relay/actions/workflows/checks.yml/badge.svg)](https://github.com/aetna000/recall-relay/actions/workflows/checks.yml)
+[![Standard](https://img.shields.io/badge/standard-v1-257de0)](PROTOCOL.md)
+[![Data on Hugging Face](https://img.shields.io/badge/data-Hugging%20Face-f2a600)](https://huggingface.co/datasets/atmem/recall-relay-leaderboard)
+[![License](https://img.shields.io/badge/license-Apache--2.0-008a17)](LICENSE)
+[![Submissions open](https://img.shields.io/badge/submissions-open-f47230)](results/leaderboard/JOIN.md)
+
+[**Leaderboard**](results/leaderboard/README.md) · [**Submit a system**](results/leaderboard/JOIN.md) · [**Rules**](PROTOCOL.md) · [**Exact settings**](systems/README.md) · [**Questions**](pilot/QUESTIONS.md)
+
+</div>
 
 <a href="results/leaderboard/README.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/leaderboard/scores-dark.svg">
-  <img src="results/leaderboard/scores-light.svg" alt="Correct answers out of 50: Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36, with the time to save and AI cost of each.">
+  <img src="results/leaderboard/scores-light.svg" alt="One graph of correct answers, time to save and AI cost for each memory system. The same numbers are in the table below.">
 </picture></a>
 
-A user asks which device they installed first, the smart thermostat or the mesh network. Did the agent find the relevant conversations? Given those conversations, did it answer correctly? Recall Relay measures these separately.
+**How to read it:** higher means more correct answers, further left means faster saving, and a smaller bubble means a lower AI cost.
 
-This is an open pilot initiated by [AtMem](https://github.com/aetna000/atmem). TACTICO ran LEDGE 3.5 and shared its search results. The other systems were run by the AtMem team, and their makers have not endorsed the results.
+## Leaderboard
 
-## Try it in 30 seconds
+<!-- leaderboard:start -->
+| Rank | System | Correct | Time to save | Time to search | AI cost | How it remembers |
+|:---:|---|---:|---:|---:|---:|---|
+| 1 | **Mem0** 2.2.1 | **44/50** (88%) | 8.4 min | 1.3 s | $3.00 | AI writes memories |
+| 2 | **AtMem** 2.9.3 | **42/50** (84%) | 0.75 s | 0.09 s | $0.33 | Original messages |
+| 2 | **Supermemory** local 0.0.9 | **42/50** (84%) | 2.8 min | 0.68 s | about $6.20 | AI writes memories |
+| 4 | **Hindsight** 1.4.1 | **38/50** (76%) | 17 min | 3.6 s | about $12.50 | AI writes memories |
+| 5 | **LEDGE** 3.5 BGE | **36/50** (72%) | 0.35 s\* | 12.6 s\* | $0.30 | Original messages |
+<!-- leaderboard:end -->
 
-Python 3.10 or newer. The first two commands after cloning use only the standard library. They exercise a tiny bicycle example and the tests without downloading conversation histories.
+Time to save is for one history of about 48 conversations. AI cost covers all 50 questions. \*LEDGE ran on another computer.
+
+[Results by question type, search accuracy and method →](results/leaderboard/README.md)
+
+## What it measures
+
+An AI agent talked to someone for weeks. Now that person asks: *"Which device did I set up first, the smart thermostat or the mesh network?"* Can the memory system find the right conversations, and does that lead to the right answer?
+
+| | Measure | How |
+|---|---|---|
+| **Accuracy** | correct answers out of 50 | the same model answers from what each system found, and the answers are marked without names |
+| **Speed** | time to save, time to search | until everything is saved and ready to search |
+| **Cost** | AI cost in USD | saving all 50 histories, plus answering |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["50 histories<br/>2,391 conversations"] --> B["Your memory system<br/>saves and searches"]
+    B --> C["First 16,000 bytes<br/>of its results"]
+    C --> D["Gemini Helium<br/>answers"]
+    D --> E["Names hidden,<br/>answers marked"]
+    E --> F["Leaderboard"]
+```
+
+## The standard
+
+Everything except the memory system stays the same.
+
+| | Standard v1 |
+|---|---|
+| **Questions** | 50 fixed questions from LongMemEval-S, checked by SHA-256 |
+| **Model that writes memories** | `openai/gpt-6-luna` through OpenRouter, or no model |
+| **Model that answers** | `google/gemini-helium` through OpenRouter, served by Google AI Studio only |
+| **Reader settings** | temperature 0, low reasoning, at most 1,024 tokens, no tools |
+| **Evidence** | the first 16,000 bytes your system returns |
+| **Marking** | blind, with one written rule for every system |
+
+[Full rules](PROTOCOL.md) · [Versions and settings of every system](systems/README.md)
+
+## Submit your system
+
+You need Python 3.10 or newer, an [OpenRouter](https://openrouter.ai) key, and about $0.45 for the answers.
 
 ```sh
 git clone https://github.com/aetna000/recall-relay.git
 cd recall-relay
-python3 smoke.py
-python3 -m unittest discover -s tests
+python3 leaderboard.py export runs/questions.jsonl          # 1. get the conversations
+# 2. save and search them with your system, and write runs/search.jsonl
+python3 leaderboard.py answer runs/search.jsonl results/leaderboard/entries/your-system   # 3. get the answers
+python3 leaderboard.py check                                # 4. fill in entry.json, then check it
 ```
 
-## Run the pilot locally
+Then open a pull request. We mark your answers blind and add your system **whatever the score**.
 
-Use a fresh virtual environment. Windows users can run `.venv\\Scripts\\activate` in Command Prompt instead of the activation line.
+**[Read the submission guide →](results/leaderboard/JOIN.md)**
+
+## Run a system yourself
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
-python relay.py prepare
-python relay.py run adapters/atmem_local.py runs/atmem
-python relay.py run adapters/lexical.py runs/bm25
-python relay.py compare runs/atmem runs/bm25
+pip install atmem==2.9.3
+python systems/run_atmem.py runs/questions.jsonl runs/atmem
 ```
 
-The first dataset command downloads about 265 MiB from Hugging Face and verifies the file. Allow several GB of free RAM. No paid API or model is required for these runs. To try two cases first, add `--smoke` to both runs and the comparison. Pick new output directories for fresh runs. For strict timing comparisons leave the default of one worker.
+This one is free and takes a few minutes. [`systems/`](systems/README.md) has the scripts and settings for Mem0, Supermemory and Hindsight too.
 
-**Using your own engine?** Start with [the partner guide](PARTNER.md). Your program receives a single JSON object and returns up to ten ordered turn IDs with version and timings. The runner handles the questions, labels, scores and paired report.
+## What's in this repo
 
-### Local embeddings comparison
+| Path | What it is |
+|---|---|
+| [`results/leaderboard/`](results/leaderboard/README.md) | the leaderboard, charts, entries and submission guide |
+| [`systems/`](systems/README.md) | how each system was run, with versions and settings |
+| [`leaderboard.py`](leaderboard.py) | the submission tool |
+| [`PROTOCOL.md`](PROTOCOL.md) | the rules |
+| [`pilot/`](pilot/QUESTIONS.md) | the 50 questions |
+| [`results/`](results/README.md) | all other published runs |
+| [`relay.py`](relay.py), [`adapters/`](adapters), [`PARTNER.md`](PARTNER.md), [`HELIUM.md`](HELIUM.md) | the paired track, for comparing two systems in detail |
 
-```sh
-ollama pull nomic-embed-text
-python smoke.py adapters/atmem_nomic.py
-python relay.py run adapters/atmem_nomic.py runs/nomic
-python relay.py compare runs/atmem runs/nomic
-```
+## Good to know
 
-Run Ollama locally before using this profile. Record the actual model digest and Ollama version alongside the run. This profile explicitly builds the index. Follow [the two-profile guide](HELIUM.md#compare-atmem-with-embeddings-off-and-on) to run both 50-question scenarios with the same AGY reader.
-
-### Paired answer evaluation with Google Gemini Helium
-
-Once two complete runs exist, follow [the Gemini Helium guide](HELIUM.md). A single paired command uses the same Antigravity CLI reader and settings on both sides and creates a blind review packet.
-
-## Pilot questions
-
-| Type | Count | What the task tests |
-|---|---:|---|
-| Multiple sessions | 10 | Combining separate pieces of evidence |
-| Temporal reasoning | 10 | Ordering events and calculating durations |
-| Knowledge updates | 9 | Recognising when a later fact replaces an older one |
-| User statements | 8 | Retrieving something the user said |
-| Assistant statements | 7 | Recovering an earlier answer |
-| Preferences | 6 | Applying a previously stated preference |
-| **Total** | **50** | **One fixed public development cohort** |
-
-## First local check
-
-AtMem 2.9.3 without embeddings ranked a relevant session first on **43/50** questions. The included BM25 example did so on **41/50**. They both succeeded on 40. Start with [the four disagreements](results/README.md) before drawing conclusions. This small public sample is for integration and diagnosis. It does not establish superiority or measure answer accuracy.
+- **Who runs this:** the team behind [AtMem](https://github.com/aetna000/atmem), which is on the board. That is why answers are marked blind, new marks are published, and [anyone can challenge one](https://github.com/aetna000/recall-relay/issues/new?template=2-challenge.yml).
+- **Who marked the first five:** an AI model, Claude, which also ran the test for the AtMem team.
+- **Close scores:** with 50 questions, a gap of two or three can be chance.
+- **Public questions:** any system may have been tuned on them. AtMem used some in earlier tests.
+- **Endorsement:** TACTICO ran LEDGE and shared its search results. The makers of the other systems have not endorsed their results.
 
 ## Contribute
 
-Fork the repo or claim a task in [Issues](https://github.com/aetna000/recall-relay/issues). We welcome adapter implementations, independent reproductions, and critiques of the protocol. See [CONTRIBUTING](CONTRIBUTING.md). If this saves you time, please star [Recall Relay](https://github.com/aetna000/recall-relay) and [AtMem](https://github.com/aetna000/atmem).
+You can submit a system, repeat a run, challenge a mark or improve the tools. Start with [CONTRIBUTING](CONTRIBUTING.md), and please follow the [code of conduct](CODE_OF_CONDUCT.md). For security problems, see [SECURITY](SECURITY.md).
 
-## Credits and terms
+## Cite
 
-Original harness, adapters and documentation © 2026 AtMem.Ai contributors, [Apache-2.0](LICENSE). Questions are from [LongMemEval](https://github.com/xiaowu0162/LongMemEval) by Di Wu et al., [cleaned dataset](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned), [MIT](pilot/LICENSE-LongMemEval). Please cite [the LongMemEval paper](https://arxiv.org/abs/2410.10813) in research using this pilot. Third-party engines and models retain their own terms.
+Please cite the [LongMemEval paper](https://arxiv.org/abs/2410.10813), which the questions come from. To cite this leaderboard, use [CITATION.cff](CITATION.cff) or **Cite this repository** on GitHub.
+
+## License
+
+Code and documentation are © 2026 AtMem.Ai contributors, under [Apache-2.0](LICENSE). The questions are from [LongMemEval](https://github.com/xiaowu0162/LongMemEval) by Di Wu et al., under [MIT](pilot/LICENSE-LongMemEval). Each memory system and model keeps its own terms.

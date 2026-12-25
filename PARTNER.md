@@ -1,8 +1,10 @@
-# Bring a memory engine
+# Connect an engine for a paired comparison
 
-## First contribution for TACTICO
+This guide is for the paired track, which compares two systems that return original messages. **To get on the leaderboard, use [the submission guide](results/leaderboard/JOIN.md) instead.**
 
-Can LEDGE return the source turn identifiers behind its passive context? If yes, the only new component needed is a small wrapper. If it exposes only session references or synthesised text, please propose a separate session or answer track before mapping results. Do not guess provenance by string matching.
+## Connect LEDGE
+
+TACTICO connected LEDGE 3.5 this way, and [its results](results/tactico-ledge35/README.md) are published. The wrapper returns the ids of the original messages. Do not guess them by matching text.
 
 1. Fork the repository, create a feature branch and run `python3 smoke.py`.
 2. Run the transport check below. It uses BM25 as a test double. Its output must say `bm25-1`.

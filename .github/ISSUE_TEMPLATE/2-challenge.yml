@@ -1,0 +1,17 @@
+name: Challenge a mark
+description: Tell us about an answer you think was marked wrongly.
+title: "Mark: "
+labels: ["mark"]
+body:
+  - type: input
+    id: system
+    attributes: {label: System}
+    validations: {required: true}
+  - type: input
+    id: question
+    attributes: {label: Question id, placeholder: "6c49646a"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: What should the mark be, and why?, description: "If the rule changes, we apply it to every system's answer to that question."}
+    validations: {required: true}
