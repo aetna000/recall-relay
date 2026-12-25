@@ -324,8 +324,17 @@ def read_local(args, rows):
             )
 
 
+def helium_reader(backend):
+    if backend == "openrouter":
+        import helium
+
+        return helium, helium.credential()
+    import agy_reader
+
+    return agy_reader, agy_reader.executable()
+
+
 def helium_pair(args, rows):
-    import helium
 
     if Path(args.first).resolve() == Path(args.second).resolve():
         raise ValueError("Provide two distinct retrieval directories")
@@ -333,42 +342,60 @@ def helium_pair(args, rows):
     data = [checked(path, rows) for path in (args.first, args.second)]
     if not args.smoke and not args.full:
         raise ValueError("Use --smoke for four API calls or --full for 100")
-    key = helium.credential()
+    reader, access = helium_reader(args.backend)
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=False)
-    (out / "pair.json").write_text(
-        json.dumps(
+    manifest_path = out / "pair.json"
+    manifest_data = {
+        "profile": reader.PROFILE,
+        "cases": len(rows),
+        "sides": [
             {
-                "started_utc": datetime.now(timezone.utc).isoformat(),
-                "profile": helium.PROFILE,
-                "cases": len(rows),
-                "sides": [
-                    {
-                        "label": label,
-                        "run": json.loads((Path(path) / "run.json").read_text()),
-                        "results_sha": digest(
-                            (Path(path) / "results.jsonl").read_bytes()
-                        ),
-                    }
-                    for label, path in zip(
-                        ("first", "second"), (args.first, args.second)
-                    )
-                ],
-            },
-            indent=2,
+                "label": label,
+                "run": json.loads((Path(path) / "run.json").read_text()),
+                "results_sha": digest((Path(path) / "results.jsonl").read_bytes()),
+            }
+            for label, path in zip(("first", "second"), (args.first, args.second))
+        ],
+    }
+    if args.resume:
+        previous = json.loads(manifest_path.read_text())
+        previous.pop("started_utc")
+        if previous != manifest_data:
+            raise ValueError("Resume requires the same reader and retrieval runs")
+        if (out / "review").exists():
+            raise ValueError("This run already has a review packet")
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        now = datetime.now(timezone.utc).isoformat()
+        manifest_path.write_text(
+            json.dumps({"started_utc": now, **manifest_data}, indent=2) + "\n"
         )
-        + "\n"
-    )
     files = [out / label / "answers.jsonl" for label in ("first", "second")]
+    counts = []
     for path in files:
-        path.parent.mkdir()
+        path.parent.mkdir(exist_ok=True)
+        answers = (
+            [json.loads(line) for line in path.read_text().splitlines()]
+            if path.exists()
+            else []
+        )
+        if (
+            len(answers) > len(rows)
+            or [a["id"] for a in answers]
+            != [row["question_id"] for row in rows[: len(answers)]]
+            or any(a["profile"] != reader.PROFILE for a in answers)
+        ):
+            raise ValueError("Invalid partial answer file")
+        counts.append(len(answers))
     for index, row in enumerate(rows):
         case, _ = case_for(row)
         # Alternate which system goes first to balance time-dependent effects.
         for side in (index % 2, 1 - index % 2):
+            if index < counts[side]:
+                continue
             result = data[side][index]
             context = pack(case, result["ranked"])
-            record = helium.answer(answer_prompt(case, context), key)
+            record = reader.answer(answer_prompt(case, context), access)
             record.update(id=result["id"], source_bytes=len(context.encode()))
             with files[side].open("a") as stream:
                 print(json.dumps(record), file=stream)
@@ -466,21 +493,25 @@ def main():
     h.add_argument("first")
     h.add_argument("second")
     h.add_argument("out")
+    h.add_argument(
+        "--resume", action="store_true", help="continue an incomplete paired answer run"
+    )
     group = h.add_mutually_exclusive_group(required=True)
     group.add_argument(
         "--smoke", action="store_true", help="first two cases, four calls"
     )
     group.add_argument("--full", action="store_true", help="all 50 cases, 100 calls")
-    sub.add_parser("helium-check", help="one synthetic API request")
+    check = sub.add_parser("helium-check", help="one synthetic model request")
+    for command in (h, check):
+        command.add_argument("--backend", choices=("agy", "openrouter"), default="agy")
     for action in ("run", "read", "compare", "blind", "grade"):
         sub.choices[action].add_argument(
             "--smoke", action="store_true", help="first two cases only"
         )
     args = parser.parse_args()
     if args.action == "helium-check":
-        import helium
-
-        result = helium.answer("Reply with just the word READY.", helium.credential())
+        reader, access = helium_reader(args.backend)
+        result = reader.answer("Reply with just the word READY. Use no tools.", access)
         if result["answer"].strip().upper().rstrip(".") != "READY":
             raise ValueError("Unexpected answer to the synthetic preflight")
         print(f"Verified {result['model']} via {result['provider']}")

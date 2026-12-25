@@ -1,11 +1,11 @@
 # Run the paired answer pilot with Google Gemini Helium
 
-Use Python 3.12 and run these commands from the repository root. Install AtMem with `python -m pip install -r requirements.txt`. The dataset downloads on first use. Retrieval runs locally. The answer step sends public LongMemEval excerpts and questions to OpenRouter and Google AI Studio. Set `OPENROUTER_API_KEY` in your shell using your own key. Keep credentials out of the repository and run artifacts.
+Use Python 3.12 from the repository root and install AtMem with `python -m pip install -r requirements.txt`. Install the Google Antigravity CLI, run `agy login`, and confirm `agy models` lists `gemini-helium-low`.
 
-The API model is Google’s **Gemini Helium**, `google/gemini-helium` on OpenRouter. The command fixes the Google AI Studio route, disables provider fallback, and checks the returned model and provider. Both sides use the same prompt, 16,000-byte evidence cap, temperature 0, low reasoning effort, and 1,024-token completion ceiling including reasoning. The reader receives no tools or answer key. The hosted model ID may be updated by the provider. Run the pair in one session and retain the timestamps and request IDs.
+The default reader is Google's **Gemini Helium (Low)** via Antigravity CLI. Retrieval runs locally and the reader sends the public benchmark excerpts and question to Google. Requests use your signed-in Antigravity account's quota. Each request starts a fresh conversation in an empty temporary directory. The runner sets restrictive tool permissions, verifies the reported CLI model and rejects tool or unsupported steps. The CLI adds its own instructions and does not expose the same sampling settings as OpenRouter. Both sides receive the same benchmark prompt and up to 16,000 bytes of retrieved evidence.
 
-- Google documentation at https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium
-- OpenRouter model at https://openrouter.ai/google/gemini-helium
+- Antigravity CLI headless documentation at https://antigravity.google/docs/cli/headless/
+- Google model documentation at https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium
 
 ## Start with two questions
 
@@ -16,7 +16,7 @@ python relay.py run adapters/lexical.py runs/bm25-two --smoke
 python relay.py helium-pair runs/atmem-two runs/bm25-two runs/helium-two --smoke
 ```
 
-The check makes one synthetic API call. The paired command makes four. BM25 is a way to test the workflow before LEDGE is connected. For the collaboration, create a matched LEDGE run and pass it as the second directory.
+The check makes one synthetic model request. The paired command makes four. BM25 is a way to test the workflow before LEDGE is connected. For the collaboration, create a matched LEDGE run and pass it as the second directory.
 
 ```sh
 # Set LEDGE_RELAY_CMD to your wrapper as described in PARTNER.md first.
@@ -25,7 +25,7 @@ python relay.py compare runs/atmem-two runs/ledge-two --smoke
 python relay.py helium-pair runs/atmem-two runs/ledge-two runs/helium-ledge-two --smoke
 ```
 
-Share only `review/review.json` with graders. Keep the surrounding directory and `review/key.private.json` with the run coordinator. Once both answers have a boolean verdict per question, run `python relay.py grade runs/helium-ledge-two/review --smoke`. Grades are reported in input order. First is AtMem in the example. If a run fails, keep the partial output for diagnosis and retry with a new output directory.
+Share only `review/review.json` with graders. Keep the surrounding directory and `review/key.private.json` with the run coordinator. Once both answers have a boolean verdict per question, run `python relay.py grade runs/helium-ledge-two/review --smoke`. Grades are reported in input order. First is AtMem in the example. If an answer request fails, repeat the same paired command with `--resume` to keep completed answers and retry the missing ones. The runner checks the reader and both retrieval files before resuming.
 
 ## Run all 50 pilot questions
 
@@ -37,7 +37,11 @@ python relay.py helium-pair runs/atmem-50 runs/ledge-50 runs/helium-50 --full
 python relay.py grade runs/helium-50/review
 ```
 
-The comparison requires the same runner revision and question IDs. `--full` sends 100 paid requests, two per question. Grade after completing the blind review. The two-case run checks setup. The 50-case run checks integration and gives both teams examples to review.
+The comparison requires the same runner revision and question IDs. `--full` sends 100 model requests, two per question. Grade after completing the blind review. The two-case run checks setup. The 50-case run checks integration and gives both teams examples to review.
+
+## Reproduce an OpenRouter run
+
+Use `--backend openrouter` on both `helium-check` and `helium-pair` and set `OPENROUTER_API_KEY` in your shell. This selects `google/gemini-helium` via Google AI Studio, with no provider fallback, temperature 0, low reasoning effort, and a 1,024-token completion ceiling including reasoning. OpenRouter requests use credits. Run both systems with the same backend because the provider and CLI context differ. Keep answer files and pairing keys local.
 
 ## Choose the confirmatory sample together
 

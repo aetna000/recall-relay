@@ -50,7 +50,7 @@ Run Ollama locally before using this profile. Record the actual model digest and
 
 ### Paired answer evaluation with Google Gemini Helium
 
-Once two complete runs exist, follow [the Gemini Helium guide](HELIUM.md). A single paired command uses the same pinned OpenRouter reader settings on both sides and creates a blind review packet.
+Once two complete runs exist, follow [the Gemini Helium guide](HELIUM.md). A single paired command uses the same Antigravity CLI reader and settings on both sides and creates a blind review packet.
 
 ## Pilot questions
 
