@@ -1,0 +1,29 @@
+{
+ "name": "LEDGE",
+ "version": "3.5-passive-session-packer@e7126ea",
+ "memory": "original",
+ "llm": "none",
+ "embeddings": "BAAI/bge-small-en-v1.5 (uint8 ONNX, local)",
+ "hardware": "Windows 11, x86_64, CPU ONNX",
+ "reader": {
+  "backend": "agy",
+  "model": "gemini-helium-low",
+  "permission_denials": [
+   "read_file(*)",
+   "write_file(*)",
+   "read_url(*)",
+   "execute_url(*)",
+   "download_url(*)",
+   "command(*)",
+   "mcp(*)"
+  ],
+  "prompt": "relay-v1",
+  "source_bytes": 16000
+ },
+ "save_usd": 0,
+ "read_usd": 0,
+ "save_seconds": 10.28,
+ "search_seconds": 0.57,
+ "contact": "@gamesonrblx",
+ "how_to_run": "Stock LEDGE 3.5 passive retrieval (`r3_two_hop_retrieve` + native `pack_diverse_sessions` via `assemble_l33_packet(..., variant='l35_passive')`, 14,500 B source budget packed within 16,000 B leaderboard.py cap; batch BGE ONNX indexing during save, zero disk cache, 1 worker, not tuned on LongMemEval-S pilot; maker: Tactico)."
+}
