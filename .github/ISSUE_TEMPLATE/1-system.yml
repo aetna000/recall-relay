@@ -1,0 +1,24 @@
+name: Ask about a system
+description: Suggest a system, or ask before submitting one that cannot follow the standard settings.
+title: "System: "
+labels: ["system"]
+body:
+  - type: input
+    id: system
+    attributes: {label: System and version, placeholder: "Example 1.2.3"}
+    validations: {required: true}
+  - type: dropdown
+    id: link
+    attributes:
+      label: Your connection to it
+      options: [I make it, I use it, Neither]
+    validations: {required: true}
+  - type: dropdown
+    id: standard
+    attributes:
+      label: Can it use openai/gpt-6-luna through OpenRouter?
+      options: ["Yes", "It uses no AI model", "No", "Not sure"]
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: Question or details}

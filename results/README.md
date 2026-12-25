@@ -1,3 +1,13 @@
+# Results
+
+| Run | What it shows |
+|---|---|
+| **[AI memory leaderboard](leaderboard/README.md)** | Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36 correct out of 50 |
+| [AtMem vs LEDGE 3.5](atmem-vs-ledge/README.md) | 42 against 36, question types and blind files |
+| [AtMem with embeddings off and on](atmem-embeddings-off-on/README.md) | 42 against 38, in both runs |
+| [TACTICO's LEDGE 3.5 record](tactico-ledge35/README.md) | LEDGE's search results, and AtMem's repeated on another computer |
+| [LEDGE answers marked by AtMem](ledge-answers-marked-by-atmem/README.md) | our marks for TACTICO's blind files |
+
 # First paired run · 25 December 2026
 
 One public 50-question cohort, Python 3.12.2, macOS, x86_64 interpreter, three workers per engine. AtMem 2.9.3 used a fresh SQLite database per question with automatic vectors disabled. BM25 used the in-memory example. Neither used a reader, embeddings or paid API. Concurrent CPU and disk load varied. Medians are descriptive only.
@@ -26,6 +36,6 @@ The answer key identifies sessions. A session hit alone does not prove that the 
 - `3ba21379` What type of vehicle model am I currently working on?
 - `6b7dfb22` I've been feeling a bit stuck with my paintings lately. Do you have any ideas on how I can find new inspiration?
 
-This small difference of two questions is exploratory. No LEDGE run or full answer evaluation was performed. Earlier integration runs used the same published cases. Treat them as development data.
+This small difference of two questions is exploratory. Earlier integration runs used the same published cases. Treat them as development data.
 
 Recalculate from the repository root with `python relay.py compare results/atmem-local results/bm25`. Raw rankings and timing metadata are in [atmem-local](atmem-local/) and [bm25](bm25/).

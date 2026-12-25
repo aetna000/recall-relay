@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Recall Relay, please cite it and the LongMemEval paper."
+title: "Recall Relay: an open leaderboard for AI memory systems"
+type: software
+authors:
+  - name: "AtMem.Ai contributors"
+date-released: 2026-12-26
+repository-code: "https://github.com/aetna000/recall-relay"
+license: Apache-2.0
+keywords:
+  - agent memory
+  - benchmark
+  - LongMemEval
+  - retrieval
+references:
+  - type: article
+    title: "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory"
+    authors:
+      - family-names: "Wu"
+        given-names: "Di"
+      - name: "others"
+    url: "https://arxiv.org/abs/2410.10813"
+    year: 2024

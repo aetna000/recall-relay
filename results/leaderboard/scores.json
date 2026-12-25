@@ -1,0 +1,116 @@
+{
+ "questions": 50,
+ "types": {
+  "Preferences": 6,
+  "Assistant facts": 7,
+  "User facts": 8,
+  "Knowledge updates": 9,
+  "Multiple sessions": 10,
+  "Temporal reasoning": 10
+ },
+ "systems": [
+  {
+   "name": "Mem0",
+   "version": "2.2.1",
+   "memory": "ai",
+   "correct": 44,
+   "save_usd": 2.58,
+   "read_usd": 0.42,
+   "by_type": [
+    4,
+    6,
+    7,
+    9,
+    8,
+    10
+   ],
+   "save_seconds": 504,
+   "search_seconds": 1.27,
+   "llm": "openai/gpt-6-luna",
+   "embeddings": "openai/text-embedding-3-small"
+  },
+  {
+   "name": "AtMem",
+   "version": "2.9.3",
+   "memory": "original",
+   "correct": 42,
+   "save_usd": 0,
+   "read_usd": 0.33,
+   "by_type": [
+    4,
+    7,
+    8,
+    8,
+    8,
+    7
+   ],
+   "save_seconds": 0.75,
+   "search_seconds": 0.09,
+   "llm": "none",
+   "embeddings": "none"
+  },
+  {
+   "name": "Supermemory",
+   "version": "local 0.0.9",
+   "memory": "ai",
+   "correct": 42,
+   "save_usd": 5.8,
+   "read_usd": 0.4,
+   "estimated": true,
+   "by_type": [
+    4,
+    6,
+    7,
+    8,
+    9,
+    8
+   ],
+   "save_seconds": 167,
+   "search_seconds": 0.68,
+   "llm": "openai/gpt-6-luna",
+   "embeddings": "baai/bge-base-en-v1.5"
+  },
+  {
+   "name": "Hindsight",
+   "version": "1.4.1",
+   "memory": "ai",
+   "correct": 38,
+   "save_usd": 12.1,
+   "read_usd": 0.42,
+   "estimated": true,
+   "by_type": [
+    4,
+    4,
+    7,
+    8,
+    6,
+    9
+   ],
+   "save_seconds": 1010,
+   "search_seconds": 3.57,
+   "llm": "openai/gpt-6-luna",
+   "embeddings": "BAAI/bge-small-en-v1.5"
+  },
+  {
+   "name": "LEDGE",
+   "version": "3.5 BGE",
+   "memory": "original",
+   "correct": 36,
+   "save_usd": 0,
+   "read_usd": 0.3,
+   "by_type": [
+    1,
+    7,
+    8,
+    8,
+    8,
+    4
+   ],
+   "save_seconds": 0.35,
+   "search_seconds": 12.6,
+   "other_computer": true,
+   "llm": "none",
+   "embeddings": "BAAI/bge-small-en-v1.5"
+  }
+ ]
+}

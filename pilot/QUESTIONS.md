@@ -2,6 +2,15 @@
 
 [Machine-readable list](questions.json) · [Selection method](../PROTOCOL.md) · [LongMemEval MIT licence](LICENSE-LongMemEval)
 
+| Type | Count | What it tests |
+|---|---:|---|
+| Multiple sessions | 10 | combining separate pieces of evidence |
+| Temporal reasoning | 10 | ordering events and working out durations |
+| Knowledge updates | 9 | noticing when a later fact replaces an older one |
+| User facts | 8 | finding something the user said |
+| Assistant facts | 7 | finding something the assistant said |
+| Preferences | 6 | applying a preference the user stated earlier |
+
 
 ## Multi Session
 

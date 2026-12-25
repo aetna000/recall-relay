@@ -11,5 +11,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - run: python leaderboard.py check
+      - run: python -m compileall -q leaderboard.py relay.py helium.py adapters systems results/leaderboard
       - run: python -m pip install -r requirements.txt
       - run: python smoke.py adapters/atmem_local.py
