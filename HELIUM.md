@@ -39,6 +39,27 @@ python relay.py grade runs/helium-50/review
 
 The comparison requires the same runner revision and question IDs. `--full` sends 100 model requests, two per question. Grade after completing the blind review. The two-case run checks setup. The 50-case run checks integration and gives both teams examples to review.
 
+## Compare AtMem with embeddings off and on
+
+Run both profiles on the same 50 questions to measure what changes with learned embeddings. AtMem's no-embedding adapter disables automatic vectors. The Nomic adapter explicitly builds a local Ollama index in a fresh store for every question. The full index build can take a while.
+
+```sh
+# Start Ollama locally first.
+ollama pull nomic-embed-text
+python smoke.py adapters/atmem_nomic.py
+python relay.py run adapters/atmem_local.py runs/atmem-off-50
+python relay.py run adapters/atmem_nomic.py runs/atmem-nomic-50
+python relay.py compare runs/atmem-off-50 runs/atmem-nomic-50
+python relay.py helium-pair runs/atmem-off-50 runs/atmem-nomic-50 runs/atmem-embedding-pair --full
+python relay.py grade runs/atmem-embedding-pair/review
+```
+
+The paired command uses AGY for both profiles and makes 100 reader requests. Grade after completing the blind review. Input order is embeddings off first and Nomic on second. Record the Ollama version and Nomic model digest alongside the scores. See `ollama list` for the installed model and the local `/api/tags` endpoint for its full digest.
+
+For a two-question trial, add `--smoke` to both retrieval runs, the comparison and grading, and use `--smoke` in place of `--full` for the paired reader. Use fresh output directories. If an AGY call times out or emits an error, resume the paired command with `--resume`.
+
+When running with LEDGE, record its retrieval profile and agree on which settings to compare before grading. Keep the two AtMem profiles named separately in reports. An AtMem embedding comparison and an AtMem–LEDGE engine comparison answer different questions.
+
 ## Reproduce an OpenRouter run
 
 Use `--backend openrouter` on both `helium-check` and `helium-pair` and set `OPENROUTER_API_KEY` in your shell. This selects `google/gemini-helium` via Google AI Studio, with no provider fallback, temperature 0, low reasoning effort, and a 1,024-token completion ceiling including reasoning. OpenRouter requests use credits. Run both systems with the same backend because the provider and CLI context differ. Keep answer files and pairing keys local.

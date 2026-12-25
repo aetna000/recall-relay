@@ -25,7 +25,7 @@ The second engine needs AtMem installed as in the README. For an independent Pyt
 
 ## Run the paired reader
 
-Once LEDGE returns source turn IDs, use [Google Gemini Helium](HELIUM.md) to produce and blind both sets of answers with one command. The two-question run makes four model requests.
+Once LEDGE returns source turn IDs, use [Google Gemini Helium](HELIUM.md) to produce and blind both sets of answers with one command. The two-question run makes four model requests. For AtMem, the [embeddings off and Nomic on scenarios](HELIUM.md#compare-atmem-with-embeddings-off-and-on) are both available.
 
 ## Exact interface
 

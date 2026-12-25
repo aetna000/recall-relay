@@ -37,7 +37,7 @@ The first dataset command downloads about 265 MiB from Hugging Face and verifies
 
 **Using your own engine?** Start with [the partner guide](PARTNER.md). Your program receives a single JSON object and returns up to ten ordered turn IDs with version and timings. The runner handles the questions, labels, scores and paired report.
 
-### Optional local embeddings
+### Local embeddings comparison
 
 ```sh
 ollama pull nomic-embed-text
@@ -46,7 +46,7 @@ python relay.py run adapters/atmem_nomic.py runs/nomic
 python relay.py compare runs/atmem runs/nomic
 ```
 
-Run Ollama locally before using this profile. Record the actual model digest and Ollama version alongside the run. This separate profile explicitly builds the index. Never combine these scores with the no-embedding profile.
+Run Ollama locally before using this profile. Record the actual model digest and Ollama version alongside the run. This profile explicitly builds the index. Follow [the two-profile guide](HELIUM.md#compare-atmem-with-embeddings-off-and-on) to run both 50-question scenarios with the same AGY reader.
 
 ### Paired answer evaluation with Google Gemini Helium
 
