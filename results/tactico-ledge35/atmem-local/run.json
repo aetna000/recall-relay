@@ -1,0 +1,13 @@
+{
+  "protocol": "recall-relay-50-v1",
+  "dataset": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "manifest": "99c2361e1337914f18dc20d1b9b6cb518cbc374edafdf70dd88fe531bd556aa1",
+  "adapter": "atmem_local.py",
+  "adapter_sha": "e101e145ce872f1ca1fdf285706b91dd975fcbbfd5cde7539e12abe17b044730",
+  "python": "3.12.3",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "runner_sha": "3c36bcbafbdc8c668fca42ea4d34ee262ffb25f3ac97c9951d0ae5513d0e45a8",
+  "jobs": 1,
+  "count": 50
+}
