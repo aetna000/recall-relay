@@ -6,8 +6,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="scores-dark.svg">
-  <img src="scores-light.svg" alt="Correct answers and AI cost for Mem0, AtMem, Supermemory, Hindsight and LEDGE. The same numbers are in the table below.">
+  <img src="scores-light.svg" alt="One graph of correct answers, time to save and AI cost for Mem0, AtMem, Supermemory, Hindsight and LEDGE. The same numbers are in the table below.">
 </picture>
+
+**How to read it:** higher means more correct answers, further left means faster saving, and a smaller bubble means a lower AI cost.
 
 | 50 questions | Mem0 | AtMem | Supermemory | Hindsight | LEDGE |
 |---|---:|---:|---:|---:|---:|
