@@ -14,9 +14,13 @@
 | **Correct answers** | **44 (88%)** | **42 (84%)** | **42 (84%)** | **38 (76%)** | **36 (72%)** |
 | AI cost to save 2,391 conversations | $2.58 | $0 | about $5.80 | about $12.10 | $0 |
 | AI cost to answer (Gemini Helium) | $0.42 | $0.33 | $0.40 | $0.42 | $0.30 |
+| **Time to save one history** (about 48 conversations) | 8.4 min | 0.75 s | 2.8 min | 17 min | 0.35 s* |
+| Time for one search | 1.3 s | 0.09 s | 0.7 s | 3.6 s | 12.6 s* |
 | First result right | 46 | 43 | 45 | 46 | 43 |
 | A right one in the top five | 49 | 49 | 46 | 48 | 46 |
 | All right ones in the top five | 46 | 44 | 44 | 42 | 40 |
+
+*LEDGE ran on [TACTICO's Linux computer](../tactico-ledge35/README.md), where AtMem took 2.9 s to save and 0.13 s to search. LEDGE turns text into embeddings when searching, so its saving is short and its search is longer.
 
 The last three rows count questions where the search returned the right conversations. Hindsight's AI-written summaries do not name their conversation, so its search rows may be slightly low.
 
@@ -51,6 +55,8 @@ AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermem
 - **Same for everyone:** the 50 pilot questions from LongMemEval-S, `google/gemini-helium` as the reader (temperature 0, low reasoning), one prompt, and at most 16,000 bytes of search results per question.
 - **Marking:** blind, by an AI model, Claude, which also ran the test for the AtMem team, following [PROTOCOL.md](../../PROTOCOL.md). The marks were saved before the key was used. LEDGE was marked in a first round with AtMem, Supermemory and the first Mem0 run. The second round had AtMem, Supermemory, Hindsight and the final Mem0 run. All 100 repeated answers got the same mark.
 - **Costs:** what OpenRouter charged. Mem0's was recorded directly. Hindsight's is scaled up from 27 measured questions, and Supermemory's is what remained of the shared bill. Computer time is not included.
+- **Times:** medians over the 50 questions, until everything was saved and ready to search. Mem0, AtMem, Supermemory and Hindsight ran on the same Mac (Apple M2). AtMem ran alone, one question at a time. The other three ran several questions at once and partly side by side, and wait for an online model, so they could be faster on their own.
+- **How they saved:** Mem0 took one conversation at a time, Hindsight eight at a time, and Supermemory all together. Hindsight had stored its facts after about 2 minutes and spent the rest writing summaries.
 - **AtMem was developed with some of these public questions in earlier tests.** We do not know whether the other systems were.
 
 ## Two date fixes

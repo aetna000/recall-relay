@@ -22,7 +22,8 @@ TYPES = [
     ("multi-session", "Multiple sessions"),
     ("temporal-reasoning", "Temporal reasoning"),
 ]
-FIELDS = {"name", "version", "memory", "save_usd", "read_usd", "contact", "how_to_run"}
+NUMBERS = ("save_usd", "read_usd", "save_seconds", "search_seconds")
+FIELDS = {"name", "version", "memory", "contact", "how_to_run", *NUMBERS}
 LETTERS = "ABCDEFGH"
 
 
@@ -110,7 +111,8 @@ def answer(search_path, folder, workers=4):
     if not (folder / "entry.json").exists():
         write(folder / "entry.json", {
             "name": "", "version": "", "memory": "ai or original", "save_usd": None,
-            "read_usd": round(sum(d["usd"] for d in done), 2), "contact": "@github-name",
+            "read_usd": round(sum(d["usd"] for d in done), 2), "save_seconds": None,
+            "search_seconds": None, "contact": "@github-name",
             "how_to_run": "",
         })
     for part in parts.iterdir():
@@ -131,10 +133,12 @@ def check(folder):
         raise ValueError(f"{folder.name}: name must be 2 to 20 plain characters")
     if entry["memory"] not in ("ai", "original"):
         raise ValueError(f"{folder.name}: memory must be ai or original")
-    for field in ("save_usd", "read_usd"):
+    for field in NUMBERS:
         value = entry[field]
         if type(value) not in (int, float) or not 0 <= value < 100000:
-            raise ValueError(f"{folder.name}: {field} must be a cost in USD")
+            raise ValueError(f"{folder.name}: {field} must be a number, 0 or more")
+    if not entry["save_seconds"]:
+        raise ValueError(f"{folder.name}: save_seconds must be more than 0")
     if not entry["version"] or not entry["how_to_run"]:
         raise ValueError(f"{folder.name}: fill in version and how_to_run")
     answers = json.loads((folder / "answers.json").read_text())
@@ -183,7 +187,7 @@ def score(marking, folder, marked_by):
     write(folder / "marks.json", {"marked_by": marked_by, "sha256": hashlib.sha256(raw).hexdigest(),
                                   "correct": {q["id"]: marks[q["id"]] for q in questions()}})
     board = json.loads((BOARD / "scores.json").read_text())
-    system = {k: entry[k] for k in ("name", "version", "memory", "save_usd", "read_usd")}
+    system = {k: entry[k] for k in ("name", "version", "memory", *NUMBERS)}
     system["correct"] = sum(marks.values())
     system["by_type"] = [sum(marks[q] for q in marks if kinds[q] == t) for t, _ in TYPES]
     board["systems"] = [s for s in board["systems"] if s["name"] != entry["name"]] + [system]

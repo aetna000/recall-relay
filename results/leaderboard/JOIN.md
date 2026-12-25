@@ -24,7 +24,7 @@ For each line, start with an empty memory, save all the `turns`, then search onc
 {"id": "6c49646a", "items": [{"text": "what your system returned", "session": "s000", "date": "2023/05/01 (Mon) 09:12"}]}
 ```
 
-Only `text` is required. The reader sees the first 16,000 bytes.
+Only `text` is required. Also time each question: how long until everything is saved and ready to search, and how long the search takes. The reader sees the first 16,000 bytes.
 
 **Check your dates.** These conversations are from the past. If your system assumes everything happened today, it will lose points. Give it each turn's own `date` when saving, and the question's `date` when searching.
 
@@ -48,8 +48,10 @@ If it stops, run it again and it carries on.
 | `memory` | `ai` if a model writes the memories, `original` if you keep the messages |
 | `save_usd` | what the AI calls cost to save all 50 histories, or 0 |
 | `read_usd` | already filled in |
+| `save_seconds` | median time to save one history, until it is ready to search |
+| `search_seconds` | median time for one search |
 | `contact` | your GitHub name |
-| `how_to_run` | settings and commands, or a link, so someone else can repeat it |
+| `how_to_run` | computer, settings and commands, or a link, so someone else can repeat it |
 
 Say in `how_to_run` if you have tuned your system on LongMemEval.
 

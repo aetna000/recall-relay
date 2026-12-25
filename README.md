@@ -6,7 +6,7 @@
 
 <a href="results/leaderboard/README.md"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/leaderboard/scores-dark.svg">
-  <img src="results/leaderboard/scores-light.svg" alt="Correct answers out of 50: Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36, with the AI cost of each.">
+  <img src="results/leaderboard/scores-light.svg" alt="Correct answers out of 50: Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36, with the time to save and AI cost of each.">
 </picture></a>
 
 A user asks which device they installed first, the smart thermostat or the mesh network. Did the agent find the relevant conversations? Given those conversations, did it answer correctly? Recall Relay measures these separately.

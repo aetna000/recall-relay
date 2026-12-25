@@ -35,33 +35,46 @@ def save(fig, name, t):
         fig.savefig(os.path.join(HERE, f"{name}.{ext}"), dpi=150, facecolor=t["bg"])
     plt.close(fig)
 
+def clock(v):
+    return f"{v:.2g} s" if v < 10 else f"{v:.0f} s" if v < 60 else f"{v / 60:.1f} min" if v < 600 else f"{v / 60:.0f} min"
+
 def main(mode, t):
     fig = plt.figure(figsize=(16, 9), facecolor=t["bg"])
     title(fig, t, TITLE, "50 LongMemEval questions · same Gemini Helium reader · same 16,000-byte evidence limit · answers marked blind")
     for x, k, l in ((.045, "original", "Keeps the original messages, no AI when saving"), (.335, "ai", "AI writes the memories when saving")):
         fig.text(x, .815, "●", color=t[k], size=15, va="center"); fig.text(x + .017, .815, l, color=t["ink"], size=13, va="center")
-    ax = fig.add_axes([.125, .13, .335, .58]); clean(ax, t)
+    ax = fig.add_axes([.125, .13, .285, .58]); clean(ax, t)
     fig.text(.045, .75, "Correct answers", size=16, weight="bold", color=t["ink"])
     for i, s in enumerate(S):
         ax.add_patch(Rectangle((0, i - .24), 100, .48, color=t["track"], lw=0))
         ax.add_patch(Rectangle((0, i - .24), s["pct"] - 2, .48, color=t[s["memory"]], lw=0))
         ax.add_patch(FancyBboxPatch((s["pct"] - 4, i - .24), 4, .48, boxstyle="round,pad=0,rounding_size=.9", mutation_aspect=.07, color=t[s["memory"]], lw=0))
-        ax.text(103, i, f"{s['pct']:.0f}%", size=19, weight="bold", color=t["ink"], va="center")
-        ax.text(119, i, f"{s['correct']}/{N}", size=12, color=t["soft"], va="center")
-    ax.set(xlim=(0, 130), ylim=(len(S) - .5, -.5), xticks=[])
+        ax.text(104, i, f"{s['pct']:.0f}%", size=19, weight="bold", color=t["ink"], va="center")
+        ax.text(125, i, f"{s['correct']}/{N}", size=12, color=t["soft"], va="center")
+    ax.set(xlim=(0, 142), ylim=(len(S) - .5, -.5), xticks=[])
     ax.set_yticks(range(len(S)), [s["name"] for s in S], size=14, color=t["ink"])
-    ax = fig.add_axes([.60, .17, .365, .54]); clean(ax, t)
-    fig.text(.555, .75, "Accuracy against AI cost", size=16, weight="bold", color=t["ink"])
+    ax = fig.add_axes([.435, .13, .19, .58]); clean(ax, t)
+    fig.text(.435, .75, "Time to save", size=16, weight="bold", color=t["ink"])
+    lo = min(.1, min(s["save_seconds"] for s in S) / 2); hi = max(3600, max(s["save_seconds"] for s in S) * 3)
+    ax.set_xscale("log"); ax.set(xlim=(lo, hi), ylim=(len(S) - .5, -.5), yticks=[]); ax.minorticks_off()
+    marks = [(1, "1 s"), (60, "1 min"), (3600, "1 hour")]
+    ax.set_xticks([v for v, _ in marks], [l for _, l in marks]); ax.grid(axis="x", color=t["grid"], lw=1); ax.set_axisbelow(True)
+    for i, s in enumerate(S):
+        ax.plot([lo, s["save_seconds"]], [i, i], color=t[s["memory"]], lw=2, solid_capstyle="butt")
+        ax.scatter(s["save_seconds"], i, s=190, color=t[s["memory"]], edgecolor=t["bg"], lw=2, zorder=3)
+        ax.annotate(clock(s["save_seconds"]) + ("*" if s.get("other_computer") else ""), (s["save_seconds"], i), (0, 19), textcoords="offset points", ha="center", va="center", size=14, weight="bold", color=t["ink"])
+    ax = fig.add_axes([.70, .17, .265, .54]); clean(ax, t)
+    fig.text(.665, .75, "Accuracy against AI cost", size=16, weight="bold", color=t["ink"])
     usd, pct = [s["usd"] for s in S], [s["pct"] for s in S]
-    ticks = [.01, .02, .05, .1, .25, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
-    x0, x1 = min(.2, max(.005, min(usd)) * .6), max(26, max(usd) * 2)
+    ticks = [.01, .03, .1, .3, 1, 3, 10, 30, 100, 300, 1000]
+    x0, x1 = min(.15, max(.005, min(usd)) * .6), max(35, max(usd) * 2)
     y0, y1 = min(66, max(-4, min(pct) - 6)), min(104, max(94, max(pct) + 8))
     ax.set_xscale("log"); ax.set(xlim=(x0, x1), ylim=(y0, y1)); ax.grid(color=t["grid"], lw=1); ax.set_axisbelow(True)
     ticks = [v for v in ticks if x0 <= v <= x1]
     ax.set_xticks(ticks, [f"${v:g}" if v >= 1 else f"${v:.2f}" for v in ticks]); ax.minorticks_off()
     step = 5 if y1 - y0 < 45 else 20
     ys = [v for v in range(0, 101, step) if y0 <= v <= y1]; ax.set_yticks(ys, [f"{v}%" for v in ys])
-    ax.set_xlabel("AI cost to save and answer all 50 questions (log scale)", size=12, color=t["soft"], labelpad=10)
+    ax.set_xlabel("AI cost, all 50 questions (log scale)", size=12, color=t["soft"], labelpad=10)
     pts = [ax.transData.transform((max(u, x0), p)) * 72 / fig.dpi for u, p in zip(usd, pct)]
     L, B, R, T = (v * 72 / fig.dpi for v in ax.bbox.extents); R += 14
     taken = [(x - 11, y - 11, x + 11, y + 11) for x, y in pts]
@@ -78,7 +91,7 @@ def main(mode, t):
         at = dict(xy=(max(s["usd"], x0), s["pct"]), textcoords="offset points", ha="center", va="center", annotation_clip=False)
         ax.annotate(s["name"], xytext=(dx, dy + 7), size=14, weight="bold", color=t["ink"], **at)
         ax.annotate(cost, xytext=(dx, dy - 8), size=11.5, color=t["soft"], **at)
-    fig.text(.045, .045, "Costs that say “about” are estimates. Supermemory is the local version. How to add yours: results/leaderboard/JOIN.md", size=11, color=t["soft"])
+    fig.text(.045, .045, "Time to save one history of about 48 conversations, median, log scale. *Another computer, and LEDGE does more work when searching. Costs that say “about” are estimates.", size=11, color=t["soft"])
     fig.text(.955, .045, "github.com/aetna000/recall-relay", size=11, color=t["soft"], ha="right")
     save(fig, f"scores-{mode}", t)
 

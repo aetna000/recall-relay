@@ -18,7 +18,7 @@ class Leaderboard(unittest.TestCase):
         folder.mkdir()
         lb.write(folder / "entry.json", {
             "name": slug.title(), "version": "1", "memory": "ai", "save_usd": 1,
-            "read_usd": 0.4, "contact": "@x", "how_to_run": "see link", **changes})
+            "read_usd": 0.4, "save_seconds": 2, "search_seconds": 0.1, "contact": "@x", "how_to_run": "see link", **changes})
         lb.write(folder / "answers.json", [{"id": q["id"], "answer": text} for q in lb.questions()])
         return folder
 
@@ -28,7 +28,7 @@ class Leaderboard(unittest.TestCase):
 
     def test_check_rejects_bad_entries(self):
         lb.check(self.entry("good"))
-        for n, bad in enumerate(({"name": "<b>x</b>"}, {"memory": "magic"}, {"save_usd": None},
+        for n, bad in enumerate(({"name": "<b>x</b>"}, {"memory": "magic"}, {"save_usd": None}, {"save_seconds": None}, {"save_seconds": 0},
                                  {"save_usd": float("nan")}, {"how_to_run": ""})):
             with self.assertRaises(ValueError):
                 lb.check(self.entry(f"bad{n}", **bad))
