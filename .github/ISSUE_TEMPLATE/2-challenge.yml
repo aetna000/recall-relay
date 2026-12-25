@@ -13,5 +13,5 @@ body:
     validations: {required: true}
   - type: textarea
     id: why
-    attributes: {label: What should the mark be, and why?, description: "If the rule changes, we apply it to every system's answer to that question."}
+    attributes: {label: "What should the mark be, and why?", description: "If the rule changes, we apply it to every system's answer to that question."}
     validations: {required: true}
