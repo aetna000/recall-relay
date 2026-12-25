@@ -1,5 +1,7 @@
 # First paired run · 25 December 2026
 
+More runs: [AtMem with embeddings off and on](atmem-embeddings-off-on/README.md), with provisional answer scores.
+
 One public 50-question cohort, Python 3.12.2, macOS, x86_64 interpreter, three workers per engine. AtMem 2.9.3 used a fresh SQLite database per question with automatic vectors disabled. BM25 used the in-memory example. Neither used a reader, embeddings or paid API. Concurrent CPU and disk load varied. Medians are descriptive only.
 
 | Run | N | Hit@1 | Hit@5 | All@5 | MRR@10 | Median ingest / search ms |
