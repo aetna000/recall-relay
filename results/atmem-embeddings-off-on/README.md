@@ -99,7 +99,12 @@ SHA-256 of the saved verdict files, which stay private:
 
 [blind-review-run-1.json](blind-review-run-1.json) holds the 50 questions, the reference answers and both run 1 answers as A and B in random order. It does not say which side is which. Set `A_correct` and `B_correct` to `true` or `false` in your own copy, using the rules in [PROTOCOL.md](../../PROTOCOL.md), and please don't post your grades until both reviewers have finished.
 
-SHA-256 of the ungraded file: `344630defb3413a472e169e3512be282a7467e69fbf2b174adee7f5476dd3bcf`
+[blind-review-run-2.json](blind-review-run-2.json) is the same for run 2. Please grade run 1 first. Run 2 is optional.
+
+SHA-256 of the ungraded files:
+
+- Run 1 `344630defb3413a472e169e3512be282a7467e69fbf2b174adee7f5476dd3bcf`
+- Run 2 `15040a1d467ed36899746ecf71db854f3e336636335087f2a6ed24e798d9bc0a`
 
 ## Deviations and earlier runs
 
@@ -112,4 +117,4 @@ SHA-256 of the ungraded file: `344630defb3413a472e169e3512be282a7467e69fbf2b174a
 - 50 public questions that we also use for development. This is a pilot and does not show that embeddings never help.
 - One embedding model, one reader and one AtMem version.
 - Timings come from one laptop under varying load.
-- Two people should grade the blind packets independently before the answer scores are quoted as final. The run 1 packet is [blind-review-run-1.json](blind-review-run-1.json). The pairing key stays private until the human grades are in.
+- Two people should grade the blind packets independently before the answer scores are quoted as final. The packets are [run 1](blind-review-run-1.json) and [run 2](blind-review-run-2.json). The pairing keys stay private until the human grades are in.
