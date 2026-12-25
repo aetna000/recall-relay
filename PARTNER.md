@@ -23,6 +23,10 @@ python3 relay.py compare runs/atmem-two runs/ledge-two --smoke
 
 The second engine needs AtMem installed as in the README. For an independent Python environment use `--python /path/to/venv/bin/python` with any Python adapter. For the full run drop `--smoke` and use new output paths. The bridge uses an argument array without shell evaluation. Review all executable code before running a fork. This is a cooperative local experiment, with no sandbox for untrusted code.
 
+## Run the paired reader
+
+Once LEDGE returns source turn IDs, use [Google Gemini Helium](HELIUM.md) to produce and blind both sets of answers with one command. The two-question run makes four API calls.
+
 ## Exact interface
 
 One new process per case. Read one JSON document from stdin through EOF. Log to stderr only. Example input from the toy case, abbreviated to one turn:

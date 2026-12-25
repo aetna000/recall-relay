@@ -48,9 +48,9 @@ python relay.py compare runs/atmem runs/nomic
 
 Run Ollama locally before using this profile. Record the actual model digest and Ollama version alongside the run. This separate profile explicitly builds the index. Never combine these scores with the no-embedding profile.
 
-### Optional answer evaluation
+### Paired answer evaluation with Google Gemini Helium
 
-Once two complete runs exist, use [the same local reader and a blind review](PROTOCOL.md#answer-review). Compare what each reader received and inspect disagreements. Keep the pairing key away from reviewers.
+Once two complete runs exist, follow [the Gemini Helium guide](HELIUM.md). A single paired command uses the same pinned OpenRouter reader settings on both sides and creates a blind review packet.
 
 ## Pilot questions
 

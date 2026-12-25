@@ -24,7 +24,7 @@ Score each question equally. Inspect the paired outcomes, including both systems
 
 ## Answer review
 
-Use an agreed, installed local Ollama model with sufficient context. Below, substitute the exact same tagged reader on both sides. This example uses a small model for plumbing checks. Select the study reader together.
+Use [the Google Gemini Helium guide](HELIUM.md) for the paired OpenRouter answer round. The following Ollama workflow is also available for a local reader. Below, substitute the exact same tagged reader on both sides. This example uses a small model for plumbing checks. Select the study reader together.
 
 ```sh
 ollama pull qwen2.5:1.5b
