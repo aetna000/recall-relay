@@ -38,6 +38,15 @@ class AntigravityHelium(unittest.TestCase):
             "What colour?",
         )
 
+    def test_records_intermediate_error_when_final_answer_succeeds(self):
+        with patch.object(
+            agy_reader.subprocess,
+            "run",
+            return_value=self.reply(step_type="error_message"),
+        ):
+            answer = agy_reader.answer("What colour?", "/bin/agy")
+        self.assertEqual(answer["cli_error_steps"], 1)
+
     def test_rejects_tool_steps_and_other_models(self):
         for response, error in (
             (self.reply(step_type="tool"), "unsupported step"),

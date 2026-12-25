@@ -86,7 +86,8 @@ def answer(prompt, path):
     if any(
         step.get("tool_name")
         or step.get("tool_info")
-        or step["step_type"] not in {"user_input", "agent_response", "checkpoint"}
+        or step["step_type"]
+        not in {"user_input", "agent_response", "checkpoint", "error_message"}
         for step in steps
     ):
         kinds = sorted({step["step_type"] for step in steps})
@@ -122,4 +123,5 @@ def answer(prompt, path):
         "provider": PROVIDER,
         "usage": result.get("usage", {}),
         "request_id": result.get("conversation_id"),
+        "cli_error_steps": sum(s["step_type"] == "error_message" for s in steps),
     }
