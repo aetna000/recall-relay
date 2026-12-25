@@ -2,11 +2,16 @@
 
 **50 questions. Two memory systems. Each team runs both.**
 
-[Browse the questions](pilot/QUESTIONS.md) · [Connect an engine](PARTNER.md) · [Scoring rules](PROTOCOL.md) · [Example results](results/README.md) · [Open work](https://github.com/aetna000/recall-relay/issues)
+[**Leaderboard**](results/leaderboard/README.md) · [**Add your system**](results/leaderboard/JOIN.md) · [Browse the questions](pilot/QUESTIONS.md) · [Connect an engine](PARTNER.md) · [Scoring rules](PROTOCOL.md) · [Example results](results/README.md) · [Open work](https://github.com/aetna000/recall-relay/issues)
+
+<a href="results/leaderboard/README.md"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="results/leaderboard/scores-dark.svg">
+  <img src="results/leaderboard/scores-light.svg" alt="Correct answers out of 50: Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36, with the AI cost of each.">
+</picture></a>
 
 A user asks which device they installed first, the smart thermostat or the mesh network. Did the agent find the relevant conversations? Given those conversations, did it answer correctly? Recall Relay measures these separately.
 
-This is an open pilot initiated by [AtMem](https://github.com/aetna000/atmem). TACTICO is invited to contribute a LEDGE 3.5 adapter and co-design the next round. No participation, endorsement or LEDGE score is implied.
+This is an open pilot initiated by [AtMem](https://github.com/aetna000/atmem). TACTICO ran LEDGE 3.5 and shared its search results. The other systems were run by the AtMem team, and their makers have not endorsed the results.
 
 ## Try it in 30 seconds
 

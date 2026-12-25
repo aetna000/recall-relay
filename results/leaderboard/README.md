@@ -1,0 +1,81 @@
+# AI memory leaderboard
+
+**[Add your memory system](JOIN.md)** · Updated 26 December 2026
+
+**Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36 correct out of 50.** AtMem and LEDGE used no AI to save the conversations.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="scores-dark.svg">
+  <img src="scores-light.svg" alt="Correct answers and AI cost for Mem0, AtMem, Supermemory, Hindsight and LEDGE. The same numbers are in the table below.">
+</picture>
+
+| 50 questions | Mem0 | AtMem | Supermemory | Hindsight | LEDGE |
+|---|---:|---:|---:|---:|---:|
+| **Correct answers** | **44 (88%)** | **42 (84%)** | **42 (84%)** | **38 (76%)** | **36 (72%)** |
+| AI cost to save 2,391 conversations | $2.58 | $0 | about $5.80 | about $12.10 | $0 |
+| AI cost to answer (Gemini Helium) | $0.42 | $0.33 | $0.40 | $0.42 | $0.30 |
+| First result right | 46 | 43 | 45 | 46 | 43 |
+| A right one in the top five | 49 | 49 | 46 | 48 | 46 |
+| All right ones in the top five | 46 | 44 | 44 | 42 | 40 |
+
+The last three rows count questions where the search returned the right conversations. Hindsight's AI-written summaries do not name their conversation, so its search rows may be slightly low.
+
+AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermemory p = 1, Hindsight p = 0.34, LEDGE p = 0.11.
+
+## By type of question
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="types-dark.svg">
+  <img src="types-light.svg" alt="Correct answers by question type. The same numbers are in the table below.">
+</picture>
+
+| Type | N | Mem0 | AtMem | Supermemory | Hindsight | LEDGE |
+|---|---:|---:|---:|---:|---:|---:|
+| Multiple sessions | 10 | 8 | 8 | 9 | 6 | 8 |
+| Temporal reasoning | 10 | 10 | 7 | 8 | 9 | 4 |
+| Knowledge updates | 9 | 9 | 8 | 8 | 8 | 8 |
+| User facts | 8 | 7 | 8 | 7 | 7 | 8 |
+| Assistant facts | 7 | 6 | 7 | 6 | 4 | 7 |
+| Preferences | 6 | 4 | 4 | 4 | 4 | 1 |
+
+## What was run
+
+| System | Version | What it returns |
+|---|---|---|
+| Mem0 | mem0ai 2.2.1, free version | memories written by GPT-6 Luna |
+| AtMem | 2.9.3, embeddings and AI features off | original messages |
+| Supermemory | local server 0.0.9 | memories written by GPT-6 Luna, and original text |
+| Hindsight | hindsight-all 1.4.1 | facts and summaries written by GPT-6 Luna, and original text |
+| LEDGE | 3.5 with BGE embeddings, [TACTICO's own run](../tactico-ledge35/README.md) | original messages |
+
+- **Same for everyone:** the 50 pilot questions from LongMemEval-S, `google/gemini-helium` as the reader (temperature 0, low reasoning), one prompt, and at most 16,000 bytes of search results per question.
+- **Marking:** blind, by an AI model, Claude, which also ran the test for the AtMem team, following [PROTOCOL.md](../../PROTOCOL.md). The marks were saved before the key was used. LEDGE was marked in a first round with AtMem, Supermemory and the first Mem0 run. The second round had AtMem, Supermemory, Hindsight and the final Mem0 run. All 100 repeated answers got the same mark.
+- **Costs:** what OpenRouter charged. Mem0's was recorded directly. Hindsight's is scaled up from 27 measured questions, and Supermemory's is what remained of the shared bill. Computer time is not included.
+- **AtMem was developed with some of these public questions in earlier tests.** We do not know whether the other systems were.
+
+## Two date fixes
+
+These conversations are from the past, and two systems assumed they were happening today.
+
+| System | Problem | Fix | Before | After |
+|---|---|---|---:|---:|
+| Mem0 | the free version dates every memory with today's date | set its clock to each conversation's date and ran all 50 again | 37 | 44 |
+| Supermemory | "lately" and "past two months" are counted from today, which emptied two searches | repeated those two, counting from the question's date | 41 | 42 |
+
+The Mem0 rerun was decided after its first score was known, with the rule that the new score would replace the old one whatever it was.
+
+## Close calls
+
+- "32 or 33" was marked wrong where the answer is 33. Accepting it would give Mem0 45 and Hindsight 39.
+- "A Pilsner" was marked wrong where the answer is "Pilsner or Lager". Accepting it would give Hindsight one more.
+
+## Data
+
+Search results, answers and marks for Mem0, Supermemory and Hindsight are on [Hugging Face](https://huggingface.co/datasets/atmem/recall-relay-leaderboard). AtMem's and LEDGE's answers are in [their blind file](../atmem-vs-ledge/README.md), and we will add names once TACTICO has finished marking it.
+
+Marked files, SHA-256:
+
+- First round `ca45dc6bc4a8c33d362547c5e4468cdb13f10fb32f989998a6bbb7f935c47039`
+- Second round `5c8e935487470f91df88d8eaa73022b3cf991381c02ba9289bc0b8b6d641e9cc`
+
+Draw the charts again with `python results/leaderboard/chart.py` (needs matplotlib). The numbers are in [scores.json](scores.json).

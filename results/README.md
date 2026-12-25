@@ -1,5 +1,7 @@
 # First paired run · 25 December 2026
 
+**[AI memory leaderboard](leaderboard/README.md): Mem0 44, AtMem 42, Supermemory 42, Hindsight 38, LEDGE 36 correct answers out of 50.**
+
 **[AtMem vs LEDGE 3.5](atmem-vs-ledge/README.md): 42 against 36 correct answers out of 50.**
 
 More runs: [AtMem with embeddings off and on](atmem-embeddings-off-on/README.md) · [TACTICO LEDGE 3.5](tactico-ledge35/README.md) · [LEDGE answers marked by AtMem](ledge-answers-marked-by-atmem/README.md)

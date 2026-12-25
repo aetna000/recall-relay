@@ -1,0 +1,11 @@
+{
+ "questions": 50,
+ "types": {"Preferences": 6, "Assistant facts": 7, "User facts": 8, "Knowledge updates": 9, "Multiple sessions": 10, "Temporal reasoning": 10},
+ "systems": [
+  {"name": "Mem0", "version": "2.2.1", "memory": "ai", "correct": 44, "save_usd": 2.58, "read_usd": 0.42, "by_type": [4, 6, 7, 9, 8, 10]},
+  {"name": "AtMem", "version": "2.9.3", "memory": "original", "correct": 42, "save_usd": 0, "read_usd": 0.33, "by_type": [4, 7, 8, 8, 8, 7]},
+  {"name": "Supermemory", "version": "local 0.0.9", "memory": "ai", "correct": 42, "save_usd": 5.8, "read_usd": 0.40, "estimated": true, "by_type": [4, 6, 7, 8, 9, 8]},
+  {"name": "Hindsight", "version": "1.4.1", "memory": "ai", "correct": 38, "save_usd": 12.1, "read_usd": 0.42, "estimated": true, "by_type": [4, 4, 7, 8, 6, 9]},
+  {"name": "LEDGE", "version": "3.5 BGE", "memory": "original", "correct": 36, "save_usd": 0, "read_usd": 0.30, "by_type": [1, 7, 8, 8, 8, 4]}
+ ]
+}
