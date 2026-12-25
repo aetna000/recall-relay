@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gpt4_65aabe59",
+    "question": "Which device did I set up first, the smart thermostat or the mesh network system?",
+    "reference": "Smart thermostat",
+    "A": "Unknown. The excerpts mention upgrading to a new mesh network system, but there is no mention of a smart thermostat.\n",
+    "B": "Based on the excerpts, you set up the **smart thermostat** first—you mentioned on 2023/05/25 that you set it up \"a month ago,\" whereas you said you had \"just\" / \"recently\" upgraded to the mesh network system.\n",
+    "A_correct": false,
+    "B_correct": true
+  },
+  {
+    "id": "e66b632c",
+    "question": "What was my previous personal best time for the charity 5K run?",
+    "reference": "27 minutes and 45 seconds",
+    "A": "Your previous personal best time for the charity 5K run was **27 minutes and 45 seconds** (recorded in April 2023, before you beat it in July 2023 with a time of **26 minutes and 30 seconds**).\n",
+    "B": "Your previous personal best time for the charity 5K run was **27 minutes and 45 seconds** (reported on 2023/04/11, before your newer personal best of 26 minutes and 30 seconds reported on 2023/07/30).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "aae3761f",
+    "question": "How many hours in total did I spend driving to my three road trip destinations combined?",
+    "reference": "15 hours for getting to the three destinations (or 30 hours for the round trip)",
+    "A": "Unknown. You only mentioned having actually taken one of those trips—the Outer Banks, which took about four hours. Both Tybee Island (estimated at 7–8 hours from the Outer Banks) and the Grand Teton and Yellowstone Loop (estimated at approximately 18 hours to Jackson, Wyoming) were still being planned, so there is no evidence of how many hours you actually spent driving to all three combined.\n",
+    "B": "You spent **15 hours** driving in total:\n- **Outer Banks, North Carolina:** 4 hours (s005)\n- **Mountains in Tennessee:** 5 hours (s006)\n- **Washington D.C.:** 6 hours (s028)\n",
+    "A_correct": false,
+    "B_correct": true
+  },
+  {
+    "id": "e61a7584",
+    "question": "How long have I had my cat, Luna?",
+    "reference": "9 months",
+    "A": "You have had Luna for about 9 months (as stated on 2023/11/30).\n",
+    "B": "You have had Luna for about 9 months.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "af8d2e46",
+    "question": "How many shirts did I pack for my 5-day trip to Costa Rica?",
+    "reference": "7",
+    "A": "You packed **7 shirts** for your last trip to Costa Rica (though the excerpts do not specify that it was 5 days long). You only ended up wearing 3 of them.\n",
+    "B": "You packed **7 shirts** for your last trip to Costa Rica (and only wore 3 of them). Note that the excerpts do not specify whether that trip was 5 days long.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "16c90bf4",
+    "question": "I'm looking back at our previous conversation about the Seco de Cordero recipe from Ancash. You mentioned using a light or medium-bodied beer, but I was wondering if you could remind me what type of beer you specifically recommended?",
+    "reference": "I recommended using a Pilsner or Lager for the recipe.",
+    "A": "I recommended a **pilsner** or a **lager**, and also suggested a **local beer from Ancash** for a more authentic touch.\n",
+    "B": "A pilsner or lager was recommended, or a local beer from Ancash for a more authentic touch (from [s041 | 2023/05/28 (Sun) 13:04]).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "58470ed2",
+    "question": "I was going through our previous conversation about The Library of Babel, and I wanted to confirm - what did Borges say about the center and circumference of the Library?",
+    "reference": "According to Borges, 'The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.'",
+    "A": "According to your previous conversation on 2023/05/28, Borges wrote: *\"The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.\"* (Borges, 1941)\n",
+    "B": "According to the excerpt from May 28, 2023 (`s037`), Borges wrote: \"The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.\" (Borges, 1941)\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "eace081b",
+    "question": "Where am I planning to stay for my birthday trip to Hawaii?",
+    "reference": "Oahu",
+    "A": "Unknown. The excerpts mention planning a birthday trip to Hawaii (asking about snorkeling spots and hiking trails on Kauai), as well as less crowded beaches on Oahu, but they do not say where you are planning to stay.\n",
+    "B": "Unknown. The excerpts mention planning a birthday trip to Hawaii—with hiking trails asked about for **Kauai** (`s004`) and snorkeling/hiking discussed for **Oahu** (`s039`)—but they don't specify a hotel, neighborhood, or other place you plan to stay.\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "1d4e3b97",
+    "question": "I noticed my bike seems to be performing even better during my Sunday group rides. Could there be a reason for this?",
+    "reference": "The user would prefer responses that reference specific details from their previous interactions, such as the replacement of the bike's chain and cassette, and the use of a new Garmin bike computer. They might prefer explanations that connect these details to the observed improvement in bike performance. The user may not prefer responses that fail to acknowledge these specific details or provide vague, general explanations for the improvement.",
+    "A": "Yes—according to your earlier message, you replaced your old bike's chain and cassette on February 1st, which contributed to an improvement in its performance.\n",
+    "B": "Yes—you replaced your bike's old chain and cassette on February 1st, which you noted contributed to an improvement in its performance.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "6c49646a",
+    "question": "What is the total distance I covered in my four road trips?",
+    "reference": "3,000 miles",
+    "A": "You covered a total of **3,000 miles** across your four road trips: **1,800 miles** on your three recent trips (Durango, Breckenridge, and Santa Fe) plus **1,200 miles** on your 4-day trip to Yellowstone National Park.\n",
+    "B": "You covered a total of **3,000 miles** across your four road trips:\n\n- **1,800 miles** on your three recent trips (Durango, Breckenridge, and Santa Fe) `[s017 | 2023/05/23]`\n- **1,200 miles** on your trip to Yellowstone National Park `[s028 | 2023/05/26]`\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "e56a43b9",
+    "question": "How much discount will I get on my next purchase at FreshMart?",
+    "reference": "$5",
+    "A": "You will get a **$5 discount** on your next purchase at FreshMart (500 points, where every 100 points equals a $1 discount).\n",
+    "B": "You will get a **$5** discount on your next purchase at FreshMart.\n\n- On **2023/05/24** ([s012]), you said you just reached **500 points** (the minimum required for a discount).\n- On **2023/05/27** ([s031]), you stated that **every 100 points** translates to a **$1 discount**, and that **500 points gets you a $5 discount** on your next purchase.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "gpt4_4929293b",
+    "question": "What was the the life event of one of my relatives that I participated in a week ago?",
+    "reference": "my cousin's wedding",
+    "A": "Your cousin's wedding, where you participated as a bridesmaid and walked down the aisle (`s045`, 2023/06/15).\n",
+    "B": "Unknown. The provided conversation excerpts do not mention any life event of a relative that you participated in a week ago.\n",
+    "A_correct": true,
+    "B_correct": false
+  },
+  {
+    "id": "ec81a493",
+    "question": "How many copies of my favorite artist's debut album were released worldwide?",
+    "reference": "500",
+    "A": "Unknown. The excerpts state that the **signed poster** from your favorite artist's debut album is a limited edition of 500 copies worldwide (`s038`, 2023/05/27), but they do not state how many copies of the album itself were released.\n",
+    "B": "Unknown. The excerpts only state that the **signed poster** from your favorite artist's debut album is a limited edition of 500 copies worldwide (`s038`, 2023/05/27), not how many copies of the debut album itself were released.\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "fca70973",
+    "question": "I am planning another theme park weekend; do you have any suggestions?",
+    "reference": "The user would prefer theme park suggestions that cater to their interest in both thrill rides and special events, utilizing their previous experiences at Disneyland, Knott's Berry Farm, Six Flags Magic Mountain, and Universal Studios Hollywood as a reference point. They would also appreciate recommendations that highlight unique food experiences and nighttime shows. The user might not prefer suggestions that focus solely on one aspect of theme parks, such as only thrill rides or only family-friendly attractions, and may not be interested in parks that lack special events or unique dining options.",
+    "A": "Based on the provided excerpts, here are upcoming event suggestions for the theme parks you recently visited:\n\n- **Disneyland:** *Halloween Time* (starting mid-September, featuring a Halloween parade, *Oogie Boogie Bash*, and themed foods like Pumpkin Beignets and Mummy Dogs) and *Holiday Season* (starting early November).\n- **Knott's Berry Farm:** *Knott's Scary Farm* (fall, with haunted mazes, scare zones, and treats like Graveyard Dirt Cups) and *Christmas Celebration* (starting late November).\n- **Six Flags Magic Mountain:** *Fright Fest* (late September to early November, with haunted mazes, themed rides, and foods like Zombie Brain Cupcakes) and *Holiday in the Park* (starting late November).\n- **Universal Studios Hollywood:** *Halloween Horror Nights* (mid-September to early November, with haunted houses, themed foods, and an optional VIP Experience with a Gourmet Buffet for ~$250–$400+ per person) and *Grinchmas* (starting late November).\n",
+    "B": "Based on the conversation excerpts, specific upcoming theme park events or suggestions are **unknown**.\n\nHowever, in `[s044 | 2023/08/15]`, you mentioned that you recently visited:\n* Disneyland\n* Knott's Berry Farm\n* Six Flags Magic Mountain\n* Universal Studios Hollywood\n\nAnd you were interested in **thrill rides**, **unique food experiences**, and **nighttime shows**.\n",
+    "A_correct": true,
+    "B_correct": false
+  },
+  {
+    "id": "720133ac",
+    "question": "What is the total cost of Lola's vet visit and flea medication?",
+    "reference": "$75",
+    "A": "The total cost is **$75** ($50 for Lola's vet consultation fee [s022] and $25 for her flea and tick prevention medication [s045]).\n",
+    "B": "The total cost is **$75** ($50 for Lola's vet visit consultation fee and $25 for her flea and tick prevention medication).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "ba358f49",
+    "question": "How many years will I be when my friend Rachel gets married?",
+    "reference": "33",
+    "A": "Unknown. The excerpts mention that Rachel is getting married next year (2023), but they do not state your current age.\n",
+    "B": "Unknown. Your age is not mentioned in the excerpts.\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "3f1e9474",
+    "question": "Who did I have a conversation with about destiny?",
+    "reference": "Sarah",
+    "A": "You had a conversation about destiny with your friend Sarah.\n",
+    "B": "You had a conversation about destiny with your friend Sarah.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "gpt4_d6585ce8",
+    "question": "What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?",
+    "reference": "The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Philly, 2. Free outdoor concert series in the park, 3. Music festival in Brooklyn, 4. Jazz night at a local bar, 5. Queen + Adam Lambert concert at the Prudential Center in Newark, NJ.",
+    "A": "The exact order is **unknown** because the excerpts do not give a date for the Brooklyn music festival.\n\nThe two events you mentioned attending are:\n1. **Free outdoor concert series in the park** — attended on **2023/03/25** ([s018]).\n2. **Music festival in Brooklyn** (featuring indie bands) — date **unknown**; first mentioned on **2023/04/01** ([s023]) and again as \"recently\" on **2023/04/15** ([s049]).\n",
+    "B": "Based on the excerpts, the exact dates of the first two events are unknown, so their order relative to each other cannot be determined:\n\n1. **Music festival in Brooklyn** (indie bands) — attended before 2023/04/01 (`s023`).\n2. **Billie Eilish show in Philly** — attended before 2023/04/08 (`s026`). *(Order relative to the Brooklyn festival is unknown.)*\n3. **Jazz night at a local bar** — attended on 2023/04/08 (`s026`).\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "gpt4_2487a7cb",
+    "question": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
+    "reference": "'Data Analysis using Python' webinar",
+    "A": "Unknown — the excerpts mention participating in the \"Data Analysis using Python\" webinar two months before 2023/05/24, but there is no evidence or date for an \"Effective Time Management\" workshop.\n",
+    "B": "You attended the **\"Data Analysis using Python\" webinar** first (two months before 2023/05/24, whereas you attended the \"Effective Time Management\" workshop the previous Saturday, 2023/05/20).\n",
+    "A_correct": false,
+    "B_correct": true
+  },
+  {
+    "id": "7a8d0b71",
+    "question": "I'm looking back at our previous chat about the DHL Wellness Retreats campaign. Can you remind me how much was allocated for influencer marketing in the campaign plan?",
+    "reference": "$2,000",
+    "A": "$2,000 was allocated for influencer marketing in the DHL Wellness Retreats campaign plan (from [s016 | 2023/05/24]).\n",
+    "B": "According to the DHL Wellness Retreats influencer marketing campaign plan, **$2,000** was allocated for influencer marketing.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "1da05512",
+    "question": "I'm trying to decide whether to buy a NAS device now or wait. What do you think?",
+    "reference": "The user would prefer responses that take into account their current home network storage capacity issues and recent reliance on external hard drives, highlighting the potential benefits of a NAS device in addressing these specific needs. They might not prefer responses that ignore their current storage challenges or fail to consider their recent tech upgrades and priorities. Preferred responses would utilize the user's previous mentions of storage capacity issues and tech investments to inform their decision.",
+    "A": "There isn't enough evidence in the excerpts to say whether you should buy a NAS now or wait (unknown—no mention of upcoming NAS sales, releases, or urgency).\n\nBased on what you shared on 2023/05/29:\n- You are already backing up your files to an external hard drive.\n- You are considering a NAS for more convenience, storage, and central backup for your devices (including your laptop and phone).\n- You want strong security features such as encryption and access control.\n\n(The only advice about waiting for a sale was for a MacBook Air, not a NAS.)\n",
+    "B": "Unknown. The provided excerpts discuss NAS features, 2-bay vs. 4-bay differences, backup uses, and device recommendations, but contain no information about whether to buy now or wait.\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "f35224e0",
+    "question": "What is the total number of episodes I've listened to from 'How I Built This' and 'My Favorite Murder'?",
+    "reference": "27",
+    "A": "You've listened to around 27 episodes in total: 12 episodes of *My Favorite Murder* and around 15 episodes of *How I Built This*.\n",
+    "B": "You have listened to around 27 episodes in total:\n\n* **\"My Favorite Murder\"**: 12 episodes (from s032, 2023/05/26)\n* **\"How I Built This\"**: around 15 episodes (from s045, 2023/05/29)\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "0edc2aef",
+    "question": "Can you suggest a hotel for my upcoming trip to Miami?",
+    "reference": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, and have unique features such as a rooftop pool or a hot tub on the balcony. They may not prefer suggestions of basic or budget hotels without these features.",
+    "A": "Unknown. The provided conversation excerpts do not mention a trip to Miami or any hotel recommendations for Miami (they only cover hotel suggestions for Seattle and packing tips for a trip to Las Vegas).\n",
+    "B": "Unknown — the provided conversation excerpts do not contain any information about a trip to Miami or hotel recommendations there (only Seattle hotels are mentioned in `s039`).\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "603deb26",
+    "question": "How many times have I tried making a Negroni at home since my friend Emma showed me how to make it?",
+    "reference": "10",
+    "A": "You have tried making a Negroni at home **10 times** since your friend Emma showed you how (as of your latest update on 2023/11/30; previously it was 5 times on 2023/08/11).\n",
+    "B": "According to the most recent excerpt (`s046`, 2023/11/30), you have tried making a Negroni at home **10 times** since your friend Emma showed you how to make it (up from 5 times on 2023/08/11 in `s001`).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "a1eacc2a",
+    "question": "How many short stories have I written since I started writing regularly?",
+    "reference": "seven",
+    "A": "According to the excerpts, you had completed **seven** short stories as of May 30, 2023 (up from **four** mentioned on May 23, 2023). On June 16, 2023, you also mentioned working on another short story, though it wasn't stated as finished.\n",
+    "B": "As of May 30, 2023, you had completed **7 short stories** since you started writing regularly (up from 4 on May 23, 2023).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "8cf51dda",
+    "question": "I'm going back to our previous conversation about the grant aim page on molecular subtypes and endometrial cancer. Can you remind me what were the three objectives we outlined for the project?",
+    "reference": "The three objectives were: 1) to identify molecular subtypes of endometrial cancer, 2) to investigate their clinical and biological significance, and 3) to develop biomarkers for early detection and prognosis.",
+    "A": "Based on our conversation from May 29, 2023 (`s038`), the three objectives were:\n\n1. To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches.\n2. To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy.\n3. To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes.\n",
+    "B": "The three objectives outlined in the grant aim page (`s038`, 2023/05/29) were:\n\n1. To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches.\n2. To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy.\n3. To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "cc5ded98",
+    "question": "How much time do I dedicate to coding exercises each day?",
+    "reference": "about two hours",
+    "A": "Based on your most recent message (2023/05/29), you dedicate about two hours each day to coding exercises (up from about an hour a day on 2023/05/20).\n",
+    "B": "You dedicate **about two hours each day** to coding exercises (as of 2023/05/29), up from **about an hour each day** (as of 2023/05/20).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "6b7dfb22",
+    "question": "I've been feeling a bit stuck with my paintings lately. Do you have any ideas on how I can find new inspiration?",
+    "reference": "The user would prefer responses that build upon their existing sources of inspiration, such as revisiting Instagram art accounts or exploring new techniques from online tutorials. They might also appreciate suggestions that revisit previous themes they found enjoyable, like painting flowers. The user would not prefer generic or vague suggestions for finding inspiration, and would likely appreciate responses that utilize their recent 30-day painting challenge experience.",
+    "A": "Based on the excerpts, you could try:\n\n- **Social media & challenges:** You mentioned getting inspiration from social media and starting a 30-day painting challenge (`s009`).\n- **Studio environment:** Hanging art pieces, prints, or quotes that motivate you, and adding plants or music (`s009`).\n- **New techniques:** Experimenting with palette knife techniques (such as impasto, scraping, swirling, or mixing media like gel medium, modeling paste, or found objects) (`s009`).\n- **Community:** Joining a local art class or group (`s000`).\n",
+    "B": "Based on your past conversations, here are a few ideas for finding new inspiration:\n\n* **Explore social media and art communities:** Continue looking at platforms like Instagram (where you previously found flower paintings) and engaging with content that excites you.\n* **Observe real subjects:** Study real flowers or take photos from different angles to use as references.\n* **Take a break or shift perspective:** If you're feeling stuck, allow yourself a brief pause or adjust your approach to reignite your enthusiasm.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "65240037",
+    "question": "I remember you told me to dilute tea tree oil with a carrier oil before applying it to my skin. Can you remind me what the recommended ratio is?",
+    "reference": "The recommended ratio is 1:10, meaning one part tea tree oil to ten parts carrier oil.",
+    "A": "The recommended dilution ratio is **1:10** (tea tree oil to a carrier oil such as coconut, jojoba, or almond oil).\n",
+    "B": "The recommended dilution ratio is **1:10** (tea tree oil to a carrier oil such as coconut oil, jojoba oil, or almond oil).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "d6233ab6",
+    "question": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+    "reference": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests.",
+    "A": "Unknown. The provided conversation excerpts contain no information about a high school reunion or your past experiences with it.\n",
+    "B": "Based on your earlier messages, you have happy memories from high school—such as being on the debate team and taking AP economics—and you still think about old high school friends. However, since you mentioned you are about to become an Economics major and there is no mention of a high school reunion in the excerpts, it is unknown whether one is happening or whether attending would be a good idea for you.\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "b46e15ee",
+    "question": "What charity event did I participate in a month ago?",
+    "reference": "the 'Walk for Hunger' charity event",
+    "A": "You participated in the \"Walk for Hunger\" event on March 19, 2023.\n",
+    "B": "You participated in the **\"Walk for Hunger\"** charity event on March 19, 2023, walking 5 kilometers with your colleagues to raise money for the local food bank.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "8752c811",
+    "question": "I remember you provided a list of 100 prompt parameters that I can specify to influence your output. Can you remind me what was the 27th parameter on that list?",
+    "reference": "The 27th parameter was 'Sound effects (e.g., ambient, diegetic, non-diegetic, etc.)'.",
+    "A": "The 27th parameter on that list was **Sound effects** (e.g., ambient, diegetic, non-diegetic, etc.).\n",
+    "B": "The 27th parameter on the list was **Sound effects** (e.g., ambient, diegetic, non-diegetic, etc.).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "4adc0475",
+    "question": "What is the total number of goals and assists I have in the recreational indoor soccer league?",
+    "reference": "5",
+    "A": "You have a total of **5** goals and assists in the recreational indoor soccer league (3 goals as of 2023/05/26 and 2 assists as of 2023/05/28).\n",
+    "B": "You have a total of **5** (3 goals and 2 assists) in the recreational indoor soccer league.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "caf9ead2",
+    "question": "How long did it take to move to the new apartment?",
+    "reference": "5 hours",
+    "A": "It took around 5 hours for the user and their friends to move everything into the new apartment (from `[s013 | 2023/05/21 (Sun) 18:33 | user]`).\n",
+    "B": "Around 5 hours.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "b5ef892d",
+    "question": "How many days did I spend on camping trips in the United States this year?",
+    "reference": "8 days.",
+    "A": "You spent **8 days** on camping trips in the United States this year:\n- **3 days** in Big Sur (early April) — `[s043]`\n- **5 days** in Yellowstone National Park (March) — `[s034]`\n\n*(Your 7-day Utah road trip in February was not a camping trip — `[s024]`.)*\n",
+    "B": "You spent **8 days** on camping trips in the United States this year:\n\n* **5 days** camping in Yellowstone National Park (March 2023)\n* **3 days** solo camping in Big Sur (early April 2023)\n\n*(Your 7-day family road trip to Utah in February did not include camping.)*\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "gpt4_7ca326fa",
+    "question": "Who graduated first, second and third among Emma, Rachel and Alex?",
+    "reference": "Emma graduated first, followed by Rachel and then Alex.",
+    "A": "1. **First:** Emma — graduated May 27, 2022 (\"yesterday\" on 2022/05/28 in `s014`).\n2. **Second:** Rachel — graduated June 21, 2022 (\"yesterday\" on 2022/06/22 in `s020`).\n3. **Third:** Alex — graduated around July 1, 2022 (\"about two weeks ago\" on 2022/07/15 in `s052`).\n",
+    "B": "1. **Emma** – graduated May 27, 2022 (the day before May 28, 2022).\n2. **Rachel** – graduated June 21, 2022 (the day before June 22, 2022).\n3. **Alex** – graduated around July 1, 2022 (about two weeks before July 15, 2022).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "gpt4_59149c78",
+    "question": "I mentioned that I participated in an art-related event two weeks ago. Where was that event held at?",
+    "reference": "The Metropolitan Museum of Art.",
+    "A": "The \"Impressionist Masterpieces\" exhibition was held at the **City Art Museum**.\n",
+    "B": "The \"Impressionist Masterpieces\" exhibition you mentioned was held at the **City Art Museum** (you noted on 2023/01/14 that you attended it on a Saturday, a week before your guided tour at the Natural History Museum, though no exact date was given).\n",
+    "A_correct": false,
+    "B_correct": false
+  },
+  {
+    "id": "21d02d0d",
+    "question": "How many fun runs did I miss in March due to work commitments?",
+    "reference": "2",
+    "A": "You missed **2** fun runs in March due to work commitments:\n\n* **March 5th** (`s030`)\n* **March 26th** (`s003`)\n",
+    "B": "You missed **2** fun runs in March due to work commitments: the 5K fun runs on **March 5th** (`s030`) and **March 26th** (`s003`).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "a06e4cfe",
+    "question": "What is my preferred gin-to-vermouth ratio for a classic gin martini?",
+    "reference": "3:1",
+    "A": "Your preferred gin-to-vermouth ratio for a classic martini is **3:1** (with a dash of citrus bitters), as you noted on 2023/05/22 (`s009`).\n",
+    "B": "Your preferred gin-to-vermouth ratio for a classic gin martini is **3:1** (with a dash of citrus bitters), as you noted on 2023/05/22.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "f8c5f88b",
+    "question": "Where did I buy my new tennis racket from?",
+    "reference": "the sports store downtown",
+    "A": "You bought your new tennis racket from a sports store downtown (`s027`).\n",
+    "B": "You bought it from a sports store downtown (per the 2023/05/25 excerpt).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "3ba21379",
+    "question": "What type of vehicle model am I currently working on?",
+    "reference": "Ford F-150 pickup truck",
+    "A": "Based on the conversation excerpts, you are working on a **Ford F-150 pickup truck** model.\n",
+    "B": "Based on the most recent excerpt (2023/05/26), you are currently working on a **Ford F-150 pickup truck** model.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "gpt4_7ddcf75f",
+    "question": "How many days ago did I go on a whitewater rafting trip in the Oregon mountains?",
+    "reference": "3 days ago. 4 days (including the last day) is also acceptable.",
+    "A": "You went on the whitewater rafting trip 3 days ago (on Saturday, 2023/06/17).\n",
+    "B": "You went on the whitewater rafting trip in the Oregon mountains **3 days ago** (on June 17, 2023).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "6f9b354f",
+    "question": "What color did I repaint my bedroom walls?",
+    "reference": "a lighter shade of gray",
+    "A": "You repainted your bedroom walls a lighter shade of gray.\n",
+    "B": "You repainted your bedroom walls a lighter shade of gray.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "0bc8ad92",
+    "question": "How many months have passed since I last visited a museum with a friend?",
+    "reference": 5,
+    "A": "**5 months** have passed since your last recorded museum visit with a friend (the behind-the-scenes tour of the Science Museum mentioned on October 22, 2022, compared to today, March 25, 2023).\n",
+    "B": "It has been **5 months** (just over 5 months) since you last mentioned visiting a museum with a friend—your behind-the-scenes tour of the Science Museum with your chemistry professor friend on October 22, 2022 (`s009`).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "c4ea545c",
+    "question": "Do I go to the gym more frequently than I did previously?",
+    "reference": "Yes",
+    "A": "Yes. On June 1, 2023, you said you went to the gym three times a week (Tuesdays, Thursdays, and Saturdays) `[s007]`, whereas on August 15, 2023, you said you had been going four times a week `[s029]`.\n",
+    "B": "Yes. On 2023/06/01 you said you went to the gym three times a week (Tuesdays, Thursdays, and Saturdays), and by 2023/08/15 you said your consistent gym routine was four times a week.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "853b0a1d",
+    "question": "How old was I when my grandma gave me the silver necklace?",
+    "reference": "18",
+    "A": "You were 18 years old—your grandma gave you the silver necklace on your 18th birthday.\n",
+    "B": "You were 18 years old (your grandma gave you the silver necklace on your 18th birthday).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "a40e080f",
+    "question": "I was going through our previous conversation and I was wondering if you could remind me of the two companies you mentioned that prioritize employee safety and well-being like Triumvirate?",
+    "reference": "Patagonia and Southwest Airlines.",
+    "A": "The two companies mentioned were:\n\n1. **Patagonia**\n2. **Southwest Airlines**\n",
+    "B": "The two companies mentioned were **Patagonia** and **Southwest Airlines**.\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "db467c8c",
+    "question": "How long have my parents been staying with me in the US?",
+    "reference": "nine months",
+    "A": "Your parents have been staying with you for nine months (as mentioned on 2023/10/20).\n",
+    "B": "Your parents have been staying with you in the US for **nine months** (as of October 20, 2023).\n",
+    "A_correct": true,
+    "B_correct": true
+  },
+  {
+    "id": "gpt4_0a05b494",
+    "question": "Who did I meet first, the woman selling jam at the farmer's market or the tourist from Australia?",
+    "reference": "the woman selling jam at the farmer's market",
+    "A": "Unknown. The provided excerpts only discuss a sample 5-day itinerary for Kauai and its climate in March, with no mention of a woman selling jam or a tourist from Australia.\n",
+    "B": "You met the jam maker at the farmer's market first (two weeks ago on a Saturday morning, per s036), before the tourist from Australia (last Thursday, per s007). Note that in the excerpt, you referred to the jam maker as \"he,\" not a woman.\n",
+    "A_correct": false,
+    "B_correct": true
+  },
+  {
+    "id": "7405e8b1",
+    "question": "Did I receive a higher percentage discount on my first order from HelloFresh, compared to my first UberEats order?",
+    "reference": "Yes.",
+    "A": "Unknown. The excerpts state that you got a 40% discount on your first HelloFresh order (`s010`) and 20% off an UberEats order last week (`s030`), but they do not specify whether that UberEats order was your first one or what discount you received on your first UberEats order.\n",
+    "B": "Unknown. You got a 40% discount on your first HelloFresh order ([s010 | 2023/05/23]), and the assistant mentioned a 20% off UberEats discount \"last week\" ([s030 | 2023/05/28]), but the excerpts don't state what percentage discount (if any) you received on your *first* UberEats order.\n",
+    "A_correct": false,
+    "B_correct": false
+  }
+]

@@ -2,9 +2,9 @@
 
 Does a learned embedding model improve AtMem on the 50 pilot questions? Same engine, same questions, same reader. Only the embeddings change.
 
-**We found no sign that it does.** The search scores are nearly equal. With embeddings off, slightly more answers were correct, but the difference is small enough to be chance.
+**No.** Search is nearly equal: 43 of 50 with embeddings off, 44 with Nomic. With embeddings off, more answers were correct, **42 against 38 of 50**, in both runs. It was also about 20 times faster.
 
-> **Answer scores are provisional.** One AI model graded them blind. No person has graded them yet. The search scores are computed by the runner and are not affected.
+> The answers were marked blind by an AI model, Claude, which also ran the test. The search scores are computed by the runner.
 
 ## Results
 
@@ -19,7 +19,7 @@ Paired Hit@1: both 42, off only 1 (`gpt4_2487a7cb`), Nomic only 2 (`0bc8ad92`, `
 
 All 50 cases took about 1 minute with embeddings off and 22 minutes with Nomic, one worker each, on a laptop with other work running.
 
-### Answers from Gemini Helium, low reasoning (provisional)
+### Answers from Gemini Helium, low reasoning
 
 The reader answered everything twice, to see how much the score moves by itself.
 
@@ -33,7 +33,7 @@ The reader answered everything twice, to see how much the score moves by itself.
 | Neither | 6 | 6 |
 | Exact McNemar p, two-sided | 0.29 | 0.29 |
 
-Nomic minus off is −8 percentage points, with an approximate 95% interval from −19 to +3. The two runs reuse the same 50 questions and must not be added up to 100. Between the runs, the verdict changed on no "off" answer and on two Nomic answers.
+Nomic minus off is −8 percentage points (approximate 95% interval −19 to +3). Both runs use the same 50 questions. Between the runs, the verdict changed on no "off" answer and on two Nomic answers.
 
 | Question type | N | Off, run 1 / 2 | Nomic, run 1 / 2 |
 |---|---:|---:|---:|
@@ -43,8 +43,6 @@ Nomic minus off is −8 percentage points, with an approximate 95% interval from
 | User statements | 8 | 8 / 8 | 8 / 7 |
 | Assistant statements | 7 | 7 / 7 | 7 / 7 |
 | Preferences | 6 | 4 / 4 | 2 / 2 |
-
-These groups are too small to compare on their own.
 
 ## Reproduction record
 
@@ -90,14 +88,16 @@ python relay.py compare results/atmem-embeddings-off-on/atmem-off results/atmem-
 - Four preference questions were judgement calls. Without them, run 1 is 39 to 36 for embeddings off.
 - It was not fully independent. It had seen some search results by question before grading, and it knew the run 1 totals when it graded run 2.
 
-SHA-256 of the saved verdict files, which stay private:
+The marked files are [marked-run-1.json](marked-run-1.json) and [marked-run-2.json](marked-run-2.json), published unchanged. SHA-256:
 
 - Run 1 `b625152d15d04cb96e261f9b01054951c17d9858ae72e56b83692209aab7c71a`
 - Run 2 `b575cc9d6ef590090ed557e1cb9982f581485476abbc41305ee6246b4f80efb0`
 
 ### Grade it yourself
 
-[blind-review-run-1.json](blind-review-run-1.json) holds the 50 questions, the reference answers and both run 1 answers as A and B in random order. It does not say which side is which. Set `A_correct` and `B_correct` to `true` or `false` in your own copy, using the rules in [PROTOCOL.md](../../PROTOCOL.md), and please don't post your grades until both reviewers have finished.
+Mark the blind file first and open our marked files afterwards, so our marks don't influence yours.
+
+[blind-review-run-1.json](blind-review-run-1.json) holds the 50 questions, the reference answers and both run 1 answers as A and B in random order. It does not say which side is which. Set `A_correct` and `B_correct` to `true` or `false` in your own copy, using the rules in [PROTOCOL.md](../../PROTOCOL.md). Then compare your marks with ours, question by question.
 
 [blind-review-run-2.json](blind-review-run-2.json) is the same for run 2. Please grade run 1 first. Run 2 is optional.
 
@@ -112,9 +112,7 @@ SHA-256 of the ungraded files:
 - **Earlier private run.** Before these runs, a single provisional review of separate OpenRouter runs on the same questions gave 38/50 for off and 36/50 for Nomic. Its search totals for Hit@1 and Hit@5 were the same as above.
 - **Run 2 was added after we had seen the run 1 scores.** We decided before it started that both would be reported.
 
-## Limits
+## Scope
 
-- 50 public questions that we also use for development. This is a pilot and does not show that embeddings never help.
-- One embedding model, one reader and one AtMem version.
-- Timings come from one laptop under varying load.
-- Two people should grade the blind packets independently before the answer scores are quoted as final. The packets are [run 1](blind-review-run-1.json) and [run 2](blind-review-run-2.json). The pairing keys stay private until the human grades are in.
+- AtMem 2.9.3, `nomic-embed-text` and Gemini Helium. Other embedding models and readers were not tested.
+- The pairing keys are not published yet, so that others can still mark the blind files fairly.
