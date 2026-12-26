@@ -1,0 +1,35 @@
+{
+ "name": "LEDGE",
+ "version": "3.5 packer",
+ "memory": "original",
+ "llm": "none",
+ "embeddings": "BAAI/bge-small-en-v1.5 (uint8 ONNX, local)",
+ "hardware": "Windows 11, x86_64, CPU",
+ "reader": {
+  "backend": "openrouter",
+  "settings": {
+   "model": "google/gemini-helium",
+   "temperature": 0,
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low",
+    "exclude": true
+   },
+   "provider": {
+    "only": [
+     "google-ai-studio"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true
+   }
+  },
+  "prompt": "relay-v1",
+  "source_bytes": 16000
+ },
+ "save_usd": 0,
+ "read_usd": 0.36,
+ "save_seconds": 10.28,
+ "search_seconds": 0.57,
+ "contact": "@gamesonrblx",
+ "how_to_run": "TACTICO, the maker of LEDGE, ran stock LEDGE 3.5 passive retrieval with its session packer, version 3.5-passive-session-packer@e7126ea, one question at a time, and says it was not tuned on these questions. Search results and settings: results/tactico-ledge35/session-packer. The AtMem team then ran leaderboard.py answer on that search.jsonl, unchanged."
+}
