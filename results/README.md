@@ -6,6 +6,7 @@
 | [AtMem vs LEDGE 3.5](atmem-vs-ledge/README.md) | 42 against 36, question types and blind files |
 | [AtMem with embeddings off and on](atmem-embeddings-off-on/README.md) | 42 against 38, in both runs |
 | [TACTICO's LEDGE 3.5 record](tactico-ledge35/README.md) | LEDGE's search results, and AtMem's repeated on another computer |
+| [LEDGE 3.5 with session packer](tactico-ledge35/session-packer/README.md) | TACTICO's newer run: 0.57 s to search and 10.28 s to save. Not on the leaderboard yet, because its answers came from a different reader setup |
 | [LEDGE answers marked by AtMem](ledge-answers-marked-by-atmem/README.md) | our marks for TACTICO's blind files |
 
 # First paired run · 25 December 2026
