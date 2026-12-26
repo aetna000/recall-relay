@@ -208,6 +208,7 @@ def score(marking, folder, marked_by):
                                   "correct": {q["id"]: marks[q["id"]] for q in questions()}})
     board = json.loads((BOARD / "scores.json").read_text())
     system = {k: entry[k] for k in ("name", "version", "memory", "llm", "embeddings", *NUMBERS)}
+    system["other_computer"] = True  # entries are timed by whoever sends them
     system["correct"] = sum(marks.values())
     system["by_type"] = [sum(marks[q] for q in marks if kinds[q] == t) for t, _ in TYPES]
     board["systems"] = [s for s in board["systems"] if s["name"] != entry["name"]] + [system]

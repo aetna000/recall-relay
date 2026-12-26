@@ -83,7 +83,7 @@ def main(mode, t):
         r = radius(v)
         kx += r; key.scatter(kx, 46, s=(2 * r) ** 2, facecolor="none", edgecolor=t["soft"], lw=1.3); kx += r + 6
         key.text(kx, 46, f"${v:.2f}" if v < 1 else f"${v:.0f}", size=12, color=t["soft"], va="center"); kx += 38
-    fig.text(.045, .045, "Higher and further left is better. Times are medians. *Another computer, and LEDGE does more work when searching. “About” means estimated.", size=11, color=t["soft"])
+    fig.text(.045, .045, "Higher and further left is better. Times are medians. *Timed on another computer. “About” means estimated.", size=11, color=t["soft"])
     fig.text(.965, .045, "github.com/aetna000/recall-relay", size=11, color=t["soft"], ha="right")
     save(fig, f"scores-{mode}", t)
 
