@@ -18,7 +18,7 @@ Standard v1 · 50 questions · updated 26 December 2026
 | 2 | **AtMem** 2.9.3 | **42/50** (84%) | 0.75 s | 0.09 s | $0.33 | Original messages |
 | 2 | **Supermemory** local 0.0.9 | **42/50** (84%) | 2.8 min | 0.68 s | about $6.20 | AI writes memories |
 | 4 | **Hindsight** 1.4.1 | **38/50** (76%) | 17 min | 3.6 s | about $12.50 | AI writes memories |
-| 5 | **LEDGE** 3.5 packer | **36/50** (72%) | 10.3 s\* | 0.57 s\* | $0.36 | Original messages |
+| 5 | **LEDGE** 3.5 packer | **37/50** (74%) | 10.3 s\* | 0.57 s\* | $0.36 | Original messages |
 <!-- leaderboard:end -->
 
 Time to save is for one history of about 48 conversations. AI cost covers all 50 questions.
@@ -37,7 +37,7 @@ Time to save is for one history of about 48 conversations. AI cost covers all 50
 
 The last three rows count questions where the search returned the right conversations. Hindsight's AI-written summaries do not name their conversation, so its search rows may be slightly low. LEDGE's session packer spreads its results over more conversations, which changes the order: the first result is right less often, and the top five more often.
 
-**Is the gap real?** AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermemory p = 1, Hindsight p = 0.34, LEDGE p = 0.11.
+**Is the gap real?** AtMem against each system, exact two-sided McNemar test: Mem0 p = 0.69, Supermemory p = 1, Hindsight p = 0.34, LEDGE p = 0.18.
 
 ## By type of question
 
@@ -50,7 +50,7 @@ The last three rows count questions where the search returned the right conversa
 |---|---:|---:|---:|---:|---:|---:|
 | Multiple sessions | 10 | 8 | 8 | 9 | 6 | 8 |
 | Temporal reasoning | 10 | 10 | 7 | 8 | 9 | 4 |
-| Knowledge updates | 9 | 9 | 8 | 8 | 8 | 7 |
+| Knowledge updates | 9 | 9 | 8 | 8 | 8 | 8 |
 | User facts | 8 | 7 | 8 | 7 | 7 | 7 |
 | Assistant facts | 7 | 6 | 7 | 6 | 4 | 7 |
 | Preferences | 6 | 4 | 4 | 4 | 4 | 3 |
@@ -86,12 +86,12 @@ The Mem0 rerun was decided after its first score was known, with the rule that t
 
 ## LEDGE's two versions
 
-TACTICO sent a newer run with LEDGE's session packer, and it replaces the first one here. Both score 36. The new one gets five more questions right and five others wrong.
+TACTICO sent a newer run with LEDGE's session packer, and it replaces the first one here. The new one gets five more questions right and four others wrong.
 
 | | Correct | Time to save | Time to search |
 |---|---:|---:|---:|
 | [First run](../atmem-vs-ledge/README.md) | 36 | 0.35 s | 12.6 s |
-| [With session packer](entries/ledge-3-5-session-packer) | 36 | 10.3 s | 0.57 s |
+| [With session packer](entries/ledge-3-5-session-packer) | 37 | 10.3 s | 0.57 s |
 
 The first run was timed on a Linux computer and the new one on Windows. TACTICO also marked the new version's answers from a different reader setup and got a provisional 38.
 
@@ -99,7 +99,8 @@ The first run was timed on a Linux computer and the new one on Windows. TACTICO 
 
 - "32 or 33" was marked wrong where the answer is 33. Accepting it would give Mem0 45 and Hindsight 39.
 - "A Pilsner" was marked wrong where the answer is "Pilsner or Lager". Accepting it would give Hindsight one more.
-- LEDGE answered "9 to 10 months" where the answer is 9, and named two model vehicles where the answer is the Ford F-150. Both were marked wrong. Accepting both would give LEDGE 38.
+- **One mark was changed after the names were known.** LEDGE answered "about 9 to 10 months" where the answer is 9 months. It was first marked wrong, which gave LEDGE 36. TACTICO's own score made us look again, and we now accept it, because the user had said "about 9 months". The other four systems answered 9 months, so no other score changed.
+- LEDGE named two model vehicles, without saying which is current, where the answer is the Ford F-150. That was marked wrong. Accepting it would give LEDGE 38.
 
 ## Data
 

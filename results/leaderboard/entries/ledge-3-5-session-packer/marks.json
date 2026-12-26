@@ -1,6 +1,9 @@
 {
  "marked_by": "Claude, an AI model working for the AtMem team. Answers were mixed with Mem0, Hindsight and Supermemory answers, without names.",
  "sha256": "a910cfcebff217cee927ffdf3b840fff0b45ec434156dae80a8c49bce6288470",
+ "changed_after_marking": {
+  "e61a7584": "Changed from wrong to correct on 26 December 2026, after the names were known. The answer 'about 9 to 10 months' includes the reference, 9 months, which the user gave as 'about 9 months'. The sha256 is of the marks before this change."
+ },
  "correct": {
   "6c49646a": true,
   "4adc0475": true,
@@ -30,7 +33,7 @@
   "e66b632c": true,
   "3ba21379": false,
   "eace081b": true,
-  "e61a7584": false,
+  "e61a7584": true,
   "3f1e9474": true,
   "6f9b354f": true,
   "af8d2e46": true,
