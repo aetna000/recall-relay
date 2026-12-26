@@ -37,7 +37,7 @@ Answers are shuffled, and the names are hidden. The marks are saved before the n
 - **Correct:** has every essential fact in the reference answer. Different wording and equivalent units are fine.
 - **Wrong:** misses an essential fact, contradicts itself, gets the order of events wrong, or was cut off.
 - **"Unknown":** wrong, because every question here has an answer.
-- **Not choosing:** wrong. "32 or 33" is wrong if the answer is 33.
+- **Not choosing:** wrong. "32 or 33" is wrong if the answer is 33. When the answer is itself a rough amount, a narrow range that includes it is fine: "about 9 to 10 months" is correct for "about 9 months".
 - **Preferences:** correct only if the user's stated preference shapes the advice.
 
 The entry says who or what marked it. If a challenge changes how a rule is read, the change applies to every system's answer to that question.

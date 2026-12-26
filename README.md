@@ -32,7 +32,7 @@ Same conversations. Same 50 questions. Same reader. Answers marked blind.
 | 2 | **AtMem** 2.9.3 | **42/50** (84%) | 0.75 s | 0.09 s | $0.33 | Original messages |
 | 2 | **Supermemory** local 0.0.9 | **42/50** (84%) | 2.8 min | 0.68 s | about $6.20 | AI writes memories |
 | 4 | **Hindsight** 1.4.1 | **38/50** (76%) | 17 min | 3.6 s | about $12.50 | AI writes memories |
-| 5 | **LEDGE** 3.5 packer | **36/50** (72%) | 10.3 s\* | 0.57 s\* | $0.36 | Original messages |
+| 5 | **LEDGE** 3.5 packer | **37/50** (74%) | 10.3 s\* | 0.57 s\* | $0.36 | Original messages |
 <!-- leaderboard:end -->
 
 Time to save is for one history of about 48 conversations. AI cost covers all 50 questions. \*LEDGE ran on another computer.
