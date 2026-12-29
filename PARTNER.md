@@ -23,6 +23,8 @@ python3 relay.py run adapters/atmem_local.py runs/atmem-two --smoke
 python3 relay.py compare runs/atmem-two runs/ledge-two --smoke
 ```
 
+`atmem_local.py` turns AtMem's embeddings off on purpose, to repeat the published "embeddings off" runs. **To test AtMem as people normally use it, or to copy an adapter into your own study, use `atmem_semantic.py`.** It needs AtMem 2.9.5 and either Ollama's `nomic-embed-text` or `atmem semantic download`.
+
 The second engine needs AtMem installed as in the README. For an independent Python environment use `--python /path/to/venv/bin/python` with any Python adapter. For the full run drop `--smoke` and use new output paths. The bridge uses an argument array without shell evaluation. Review all executable code before running a fork. This is a cooperative local experiment, with no sandbox for untrusted code.
 
 ## Run the paired reader
