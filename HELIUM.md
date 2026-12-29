@@ -41,6 +41,16 @@ The comparison requires the same runner revision and question IDs. `--full` send
 
 ## Compare AtMem with embeddings off and on
 
+Three AtMem adapters are available:
+
+| Adapter | Embeddings | Use it for |
+|---|---|---|
+| `atmem_local.py` | off | repeating the published "embeddings off" runs |
+| `atmem_nomic.py` | on, built separately through Ollama | repeating the published Nomic run |
+| `atmem_semantic.py` | on, AtMem's default | testing AtMem 2.9.5 as people normally use it |
+
+AtMem embeds up to 500 records by itself. `atmem_semantic.py` also embeds larger histories, and stops with an error if a search used words only.
+
 Run both profiles on the same 50 questions to measure what changes with learned embeddings. AtMem's no-embedding adapter disables automatic vectors. The Nomic adapter explicitly builds a local Ollama index in a fresh store for every question. The full index build can take a while.
 
 ```sh
