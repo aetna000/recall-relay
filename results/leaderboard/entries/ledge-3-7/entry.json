@@ -1,0 +1,35 @@
+{
+ "name": "LEDGE",
+ "version": "3.7",
+ "memory": "original",
+ "llm": "none",
+ "embeddings": "BAAI/bge-small-en-v1.5 (uint8 ONNX, local)",
+ "hardware": "Windows, x86_64, Intel, 16 CPUs",
+ "reader": {
+  "backend": "openrouter",
+  "settings": {
+   "model": "google/gemini-helium",
+   "temperature": 0,
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low",
+    "exclude": true
+   },
+   "provider": {
+    "only": [
+     "google-ai-studio"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true
+   }
+  },
+  "prompt": "relay-v1",
+  "source_bytes": 16000
+ },
+ "save_usd": 0,
+ "read_usd": 0.42,
+ "save_seconds": 0.14,
+ "search_seconds": 5.48,
+ "contact": "@gamesonrblx",
+ "how_to_run": "TACTICO, the maker of LEDGE, ran LEDGE 3.7 (Momentum), commit d06bd0b, one question at a time with an empty embedding cache for each question. It keeps the original messages and uses no AI model to save or search. This commit adds a routing change for conversations saved one message at a time. TACTICO says LongMemEval was used during development, with no tuning on these 50 questions. The AtMem team then ran leaderboard.py answer on that search.jsonl, unchanged."
+}

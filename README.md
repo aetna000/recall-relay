@@ -29,10 +29,10 @@ Same conversations. Same 50 questions. Same reader. Answers marked blind.
 | Rank | System | Correct | Time to save | Time to search | AI cost | How it remembers |
 |:---:|---|---:|---:|---:|---:|---|
 | 1 | **Mem0** 2.2.1 | **44/50** (88%) | 8.4 min | 1.3 s | $3.00 | AI writes memories |
-| 2 | **AtMem** 2.9.3 | **42/50** (84%) | 0.75 s | 0.09 s | $0.33 | Original messages |
-| 2 | **Supermemory** local 0.0.9 | **42/50** (84%) | 2.8 min | 0.68 s | about $6.20 | AI writes memories |
-| 4 | **Hindsight** 1.4.1 | **38/50** (76%) | 17 min | 3.6 s | about $12.50 | AI writes memories |
-| 5 | **LEDGE** 3.5 packer | **37/50** (74%) | 10.3 s\* | 0.57 s\* | $0.36 | Original messages |
+| 2 | **LEDGE** 3.7 | **43/50** (86%) | 0.14 s\* | 5.5 s\* | $0.42 | Original messages |
+| 3 | **AtMem** 2.9.5 | **42/50** (84%) | 1.1 s | 0.12 s | $0.33 | Original messages |
+| 3 | **Supermemory** local 0.0.9 | **42/50** (84%) | 2.8 min | 0.68 s | about $6.20 | AI writes memories |
+| 5 | **Hindsight** 1.4.1 | **38/50** (76%) | 17 min | 3.6 s | about $12.50 | AI writes memories |
 <!-- leaderboard:end -->
 
 Time to save is for one history of about 48 conversations. AI cost covers all 50 questions. \*LEDGE ran on another computer.
@@ -97,7 +97,7 @@ Then open a pull request. We mark your answers blind and add your system **whate
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-pip install atmem==2.9.3
+pip install atmem==2.9.5
 python systems/run_atmem.py runs/questions.jsonl runs/atmem
 ```
 
@@ -118,7 +118,8 @@ This one is free and takes a few minutes. [`systems/`](systems/README.md) has th
 ## Good to know
 
 - **Who runs this:** the team behind [AtMem](https://github.com/aetna000/atmem), which is on the board. That is why answers are marked blind, new marks are published, and [anyone can challenge one](https://github.com/aetna000/recall-relay/issues/new?template=2-challenge.yml).
-- **Who marked the first five:** an AI model, Claude, which also ran the test for the AtMem team.
+- **Who does the marking:** AI models, working for the AtMem team. Claude marked Mem0, Supermemory and Hindsight, and also ran those tests. Claude and GPT-6.3 Astra each marked LEDGE 3.7 and AtMem 2.9.5.
+- **AtMem's setting:** search by meaning is off, the same as in its earlier entry. [Results for both settings](results/leaderboard/README.md#atmems-two-settings).
 - **Close scores:** with 50 questions, a gap of two or three can be chance.
 - **Public questions:** any system may have been tuned on them. AtMem used some in earlier tests.
 - **Endorsement:** TACTICO ran LEDGE and shared its search results. The makers of the other systems have not endorsed their results.

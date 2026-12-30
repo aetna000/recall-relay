@@ -30,12 +30,37 @@
    "embeddings": "openai/text-embedding-3-small"
   },
   {
-   "name": "AtMem",
-   "version": "2.9.3",
+   "name": "LEDGE",
+   "version": "3.7",
    "memory": "original",
-   "correct": 42,
+   "llm": "none",
+   "embeddings": "BAAI/bge-small-en-v1.5 (uint8 ONNX, local)",
+   "save_usd": 0,
+   "read_usd": 0.42,
+   "save_seconds": 0.14,
+   "search_seconds": 5.48,
+   "other_computer": true,
+   "correct": 43,
+   "by_type": [
+    5,
+    5,
+    8,
+    9,
+    8,
+    8
+   ]
+  },
+  {
+   "name": "AtMem",
+   "version": "2.9.5",
+   "memory": "original",
+   "llm": "none",
+   "embeddings": "none",
    "save_usd": 0,
    "read_usd": 0.33,
+   "save_seconds": 1.06,
+   "search_seconds": 0.12,
+   "correct": 42,
    "by_type": [
     4,
     7,
@@ -43,11 +68,7 @@
     8,
     8,
     7
-   ],
-   "save_seconds": 0.75,
-   "search_seconds": 0.09,
-   "llm": "none",
-   "embeddings": "none"
+   ]
   },
   {
    "name": "Supermemory",
@@ -90,27 +111,6 @@
    "search_seconds": 3.57,
    "llm": "openai/gpt-6-luna",
    "embeddings": "BAAI/bge-small-en-v1.5"
-  },
-  {
-   "name": "LEDGE",
-   "version": "3.5 packer",
-   "memory": "original",
-   "llm": "none",
-   "embeddings": "BAAI/bge-small-en-v1.5 (uint8 ONNX, local)",
-   "save_usd": 0,
-   "read_usd": 0.36,
-   "save_seconds": 10.28,
-   "search_seconds": 0.57,
-   "correct": 37,
-   "by_type": [
-    3,
-    7,
-    7,
-    8,
-    8,
-    4
-   ],
-   "other_computer": true
   }
  ]
 }
