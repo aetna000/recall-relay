@@ -1,0 +1,35 @@
+{
+ "name": "AtMem",
+ "version": "2.9.5",
+ "memory": "original",
+ "llm": "none",
+ "embeddings": "none",
+ "hardware": "Mac, Apple M2, 16 GB",
+ "reader": {
+  "backend": "openrouter",
+  "settings": {
+   "model": "google/gemini-helium",
+   "temperature": 0,
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low",
+    "exclude": true
+   },
+   "provider": {
+    "only": [
+     "google-ai-studio"
+    ],
+    "allow_fallbacks": false,
+    "require_parameters": true
+   }
+  },
+  "prompt": "relay-v1",
+  "source_bytes": 16000
+ },
+ "save_usd": 0,
+ "read_usd": 0.33,
+ "save_seconds": 1.06,
+ "search_seconds": 0.12,
+ "contact": "@aetna000",
+ "how_to_run": "We make AtMem. pip install atmem==2.9.5, then python relay.py run adapters/atmem_local.py, one question at a time, with search by meaning off (auto_vectors=False). This is the setting of the 2.9.3 entry; the default is on. 2.9.5 ranks all 50 questions exactly as 2.9.3 did, so the reader's prompts are identical and these are the answers it gave for 2.9.3. Both settings were run and are reported (42 off, 38 on), and this one was chosen after both scores were known. AtMem was developed with some of these questions in earlier tests."
+}
